@@ -1883,8 +1883,21 @@ html:not(.dark) .moon-icon {
     padding: 0 16px;
   }
   
-  .hero-text-block, .decant-card, .delivery-container, .contacts-card, .glass-modal {
+  .hero-text-block, .decant-card, .delivery-container, .contacts-card {
     padding: 24px;
+  }
+  .glass-modal {
+    padding: 18px;
+    max-height: calc(100vh - 20px);
+  }
+  .modal-visual {
+    height: 220px;
+  }
+  .bottle-visual-modal .bottle-svg-clean {
+    height: 200px;
+  }
+  .modal-title {
+    font-size: 1.6rem;
   }
   
   .hero-stats {
