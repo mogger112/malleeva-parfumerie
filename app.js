@@ -15,13 +15,7 @@ const DEFAULT_PERFUMES = [
     baseNotes: 'Еловая смола, Белый кедр',
     description: 'Легендарная парфюмерная вода. Алхимия чувств, где воздушные ноты жасмина и сияние шафрана переплетаются с минеральными гранями серой амбры.',
     basePrice: 2400,
-    volumes: [
-      { size: '5 мл', price: 2400 },
-      { size: '10 мл', price: 4500 },
-      { size: '15 мл', price: 6500 },
-      { size: '30 мл', price: 12000 },
-      { size: 'Флакон 70 мл', price: 28500 }
-    ],
+    volumes: buildVolumes(2400),
     image: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=800&auto=format&fit=crop',
     badge: 'Бестселлер'
   },
@@ -36,13 +30,7 @@ const DEFAULT_PERFUMES = [
     baseNotes: 'Перуанский бальзам, Бобы тонка, Сандал',
     description: 'Насыщенный и изысканный аромат, открывающий двери в запретный мир гурманской роскоши. Сочная спелая вишня, пропитанная ликером.',
     basePrice: 2100,
-    volumes: [
-      { size: '5 мл', price: 2100 },
-      { size: '10 мл', price: 3950 },
-      { size: '15 мл', price: 5700 },
-      { size: '30 мл', price: 10800 },
-      { size: 'Флакон 50 мл', price: 24000 }
-    ],
+    volumes: buildVolumes(2100),
     image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=800&auto=format&fit=crop',
     badge: 'Эксклюзив'
   },
@@ -57,13 +45,7 @@ const DEFAULT_PERFUMES = [
     baseNotes: 'Сухофрукты, Древесные ноты',
     description: 'Богатый, теплый и культовый аромат английского джентльменского клуба. Пряные специи, благородный табак и обволакивающая сладкая ваниль.',
     basePrice: 1950,
-    volumes: [
-      { size: '5 мл', price: 1950 },
-      { size: '10 мл', price: 3700 },
-      { size: '15 мл', price: 5300 },
-      { size: '30 мл', price: 9900 },
-      { size: 'Флакон 50 мл', price: 22500 }
-    ],
+    volumes: buildVolumes(1950),
     image: 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=800&auto=format&fit=crop',
     badge: 'Классика'
   },
@@ -78,13 +60,7 @@ const DEFAULT_PERFUMES = [
     baseNotes: 'Амбра, Ваниль, Сандал',
     description: 'Гимн свободе и природной красоте. Освежающий хвойно-цитрусовый аккорд плавно переходит в теплую ванильно-древесную базу.',
     basePrice: 1800,
-    volumes: [
-      { size: '5 мл', price: 1800 },
-      { size: '10 мл', price: 3400 },
-      { size: '15 мл', price: 4900 },
-      { size: '30 мл', price: 9200 },
-      { size: 'Флакон 100 мл', price: 21000 }
-    ],
+    volumes: buildVolumes(1800),
     image: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=800&auto=format&fit=crop',
     badge: 'Популярно'
   },
@@ -99,13 +75,7 @@ const DEFAULT_PERFUMES = [
     baseNotes: 'Мускус, Дубовый мох, Серая амбра',
     description: 'Эталон мужественности и успеха. Сочный ананас и дымная берёза создают уникальный статусный шлейф.',
     basePrice: 2600,
-    volumes: [
-      { size: '5 мл', price: 2600 },
-      { size: '10 мл', price: 4900 },
-      { size: '15 мл', price: 7100 },
-      { size: '30 мл', price: 13500 },
-      { size: 'Флакон 100 мл', price: 32000 }
-    ],
+    volumes: buildVolumes(2600),
     image: 'https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?q=80&w=800&auto=format&fit=crop',
     badge: 'Премиум'
   },
@@ -120,22 +90,30 @@ const DEFAULT_PERFUMES = [
     baseNotes: 'Сандал, Кедр, Кожа',
     description: 'Культовый аромат американских прерий. Благородный сухой сандал, кожа и дымный кедр.',
     basePrice: 2200,
-    volumes: [
-      { size: '5 мл', price: 2200 },
-      { size: '10 мл', price: 4100 },
-      { size: '15 мл', price: 5900 },
-      { size: '30 мл', price: 11000 },
-      { size: 'Флакон 100 мл', price: 27000 }
-    ],
+    volumes: buildVolumes(2200),
     image: 'https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?q=80&w=800&auto=format&fit=crop',
     badge: 'Тренд'
   }
 ];
 
-let PERFUMES_DATA = JSON.parse(localStorage.getItem('malleeva_perfumes') || JSON.stringify(DEFAULT_PERFUMES));
+let PERFUMES_DATA = (() => {
+  try {
+    const stored = localStorage.getItem('malleeva_perfumes');
+    const parsed = stored ? JSON.parse(stored) : null;
+    const base = Array.isArray(parsed) ? parsed : DEFAULT_PERFUMES;
+    return base.map(normalizePerfumeVolumes);
+  } catch (e) {
+    return DEFAULT_PERFUMES.map(normalizePerfumeVolumes);
+  }
+})();
 
 function savePerfumesToStorage() {
-  localStorage.setItem('malleeva_perfumes', JSON.stringify(PERFUMES_DATA));
+  try {
+    localStorage.setItem('malleeva_perfumes', JSON.stringify(PERFUMES_DATA));
+  } catch (e) {
+    showToast('Не хватает места для сохранения. Удалите лишние фото или добавьте ссылку.');
+    console.error(e);
+  }
 }
 
 // --- APP STATE ---
@@ -243,14 +221,14 @@ function renderCatalog() {
     <div class="perfume-card" onclick="openProductModal('${item.id}')">
       <div class="perfume-image-wrapper">
         <div class="perfume-badges">
-          <span class="glass-pill">${item.badge}</span>
+          <span class="glass-pill">${escapeHtml(item.badge)}</span>
         </div>
-        ${renderBottleVisual(item, 'card')}
+        ${productHasPhoto(item) ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="perfume-photo" loading="lazy">` : renderBottleVisual(item, 'card')}
       </div>
 
       <div class="perfume-content">
-        <span class="perfume-brand">${item.brand}</span>
-        <h3 class="perfume-title">${item.title}</h3>
+        <span class="perfume-brand">${escapeHtml(item.brand)}</span>
+        <h3 class="perfume-title">${escapeHtml(item.title)}</h3>
         <p class="perfume-category">${getGenderLabel(item.gender)} • ${getTypeLabel(item.type)}</p>
 
         <div class="perfume-footer">
@@ -361,15 +339,20 @@ function openProductModal(productId) {
   currentState.selectedProduct = product;
   currentState.selectedVolumeIndex = 0;
 
-  // Render clean bottle visual in modal (no photo background)
+  // Render photo if owner uploaded one, otherwise clean SVG bottle
   const modalVisual = document.querySelector('.modal-visual');
   const existingBottle = modalVisual ? modalVisual.querySelector('.bottle-visual') : null;
   if (existingBottle) existingBottle.remove();
   if (modalImg) {
-    modalImg.style.display = 'none';
-    modalImg.removeAttribute('src');
+    if (productHasPhoto(product)) {
+      modalImg.src = product.image;
+      modalImg.style.display = 'block';
+    } else {
+      modalImg.style.display = 'none';
+      modalImg.removeAttribute('src');
+    }
   }
-  if (modalVisual) {
+  if (modalVisual && !productHasPhoto(product)) {
     modalVisual.insertAdjacentHTML('beforeend', renderBottleVisual(product, 'modal'));
   }
 
@@ -470,8 +453,8 @@ function updateCartUI() {
       <div class="cart-item">
         <div class="cart-item-img cart-item-bottle">${miniBottle}</div>
         <div class="cart-item-info">
-          <div class="cart-item-title">${item.title}</div>
-          <div class="cart-item-meta">${item.brand} • ${item.volume} (${item.quantity} шт)</div>
+          <div class="cart-item-title">${escapeHtml(item.title)}</div>
+          <div class="cart-item-meta">${escapeHtml(item.brand)} • ${escapeHtml(item.volume)} (${item.quantity} шт)</div>
           <div class="cart-item-price">${formatPrice(itemTotal)} ₽</div>
         </div>
         <button class="cart-item-remove" onclick="removeFromCart('${item.cartItemId}')" title="Удалить">
@@ -597,6 +580,52 @@ function ownerLogin() {
   }
 }
 
+let ownerPhotoDataUrl = '';
+
+function handleOwnerPhotoFile(file) {
+  if (!file) return;
+  if (!file.type.startsWith('image/')) { showToast('Выберите изображение'); return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const maxSide = 900;
+        let w = img.width, h = img.height;
+        const scale = Math.min(1, maxSide / Math.max(w, h));
+        w = Math.round(w * scale); h = Math.round(h * scale);
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0,0,w,h);
+        ctx.drawImage(img, 0, 0, w, h);
+        ownerPhotoDataUrl = canvas.toDataURL('image/png');
+        if (ownerPhotoDataUrl.length > 1600000) ownerPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.86);
+        if (ownerPhotoDataUrl.length > 1800000) { showToast('Фото слишком большое. Вставьте ссылку или выберите файл поменьше.'); clearOwnerPhoto(); return; }
+        const preview = document.getElementById('newPerfumePhotoPreview');
+        if (preview) {
+          preview.innerHTML = `<img src="${ownerPhotoDataUrl}" alt="Предпросмотр" class="owner-photo-preview-img"><button type="button" class="owner-photo-remove" id="removeOwnerPhotoBtn">Убрать фото</button>`;
+          preview.classList.remove('hidden');
+          const rm = document.getElementById('removeOwnerPhotoBtn');
+          if (rm) rm.addEventListener('click', clearOwnerPhoto);
+        }
+        showToast('Фото добавлено');
+      } catch (err) { console.error(err); showToast('Не удалось загрузить фото'); }
+    };
+    img.onerror = () => showToast('Не удалось прочитать изображение');
+    img.src = String(reader.result || '');
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearOwnerPhoto() {
+  ownerPhotoDataUrl = '';
+  const file = document.getElementById('newPerfumePhotoFile');
+  if (file) file.value = '';
+  const preview = document.getElementById('newPerfumePhotoPreview');
+  if (preview) { preview.innerHTML = ''; preview.classList.add('hidden'); }
+}
+
 function ownerLogout() {
   sessionStorage.removeItem('malleeva_owner');
   toggleOwnerView(false);
@@ -605,22 +634,26 @@ function ownerLogout() {
 
 function renderOwnerPerfumesList() {
   const list = document.getElementById('ownerPerfumesList');
+  const count = document.getElementById('ownerItemsCount');
+  if (count) count.textContent = `(${PERFUMES_DATA.length})`;
   if (!list) return;
   if (PERFUMES_DATA.length === 0) {
     list.innerHTML = '<p style="color:var(--text-muted);font-size:0.9rem;">Каталог пуст. Добавьте первый аромат.</p>';
     return;
   }
   list.innerHTML = PERFUMES_DATA.map(p => `
-    <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--bg-tertiary);border:1px solid var(--glass-border);border-radius:12px;">
-      <img src="${p.image}" alt="${p.title}" style="width:42px;height:42px;object-fit:contain;border-radius:8px;background:rgba(0,0,0,0.2);" />
-      <div style="flex:1;min-width:0;">
-        <div style="font-weight:600;font-size:0.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.brand} — ${p.title}</div>
-        <div style="font-size:0.75rem;color:var(--text-muted);">от ${formatPrice(p.basePrice)} ₽ • ${getTypeLabel(p.type)}</div>
+    <div class="owner-item-row">
+      <div class="owner-item-thumb">
+        ${productHasPhoto(p) ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="owner-item-img" />` : `<span class="owner-item-fallback">🧴</span>`}
       </div>
-      <button class="glass-btn icon-btn" style="width:36px;height:36px;color:var(--accent);border-color:rgba(212,175,55,0.3);" onclick="editPerfumePrice('${p.id}')" title="Изменить цену">
+      <div class="owner-item-meta">
+        <div class="owner-item-name">${escapeHtml(p.brand)} — ${escapeHtml(p.title)}</div>
+        <div class="owner-item-sub">От ${formatPrice(p.basePrice)} ₽ · ${p.volumes ? p.volumes.length : 0} объёмов</div>
+      </div>
+      <button class="glass-btn icon-btn owner-item-btn edit" onclick="editPerfumePrice('${p.id}')" title="Изменить цену">
         <i data-lucide="pencil" style="width:15px;height:15px;"></i>
       </button>
-      <button class="glass-btn icon-btn" style="width:36px;height:36px;color:#ef4444;border-color:rgba(239,68,68,0.3);" onclick="deletePerfume('${p.id}')" title="Удалить">
+      <button class="glass-btn icon-btn owner-item-btn delete" onclick="deletePerfume('${p.id}')" title="Удалить">
         <i data-lucide="trash-2" style="width:16px;height:16px;"></i>
       </button>
     </div>
@@ -634,18 +667,9 @@ function editPerfumePrice(id) {
   const input = prompt(`Новая цена за 5 мл для "${item.title}" (сейчас ${item.basePrice} ₽):`, String(item.basePrice));
   if (input === null) return;
   const newPrice = parseInt(String(input).replace(/\s/g, ''), 10);
-  if (!newPrice || newPrice <= 0) {
-    showToast('Некорректная цена');
-    return;
-  }
+  if (!newPrice || newPrice <= 0) { showToast('Некорректная цена'); return; }
   item.basePrice = newPrice;
-  // Recalculate volumes proportionally
-  item.volumes = [
-    { size: '5 мл', price: newPrice },
-    { size: '10 мл', price: Math.round(newPrice * 1.85 / 50) * 50 },
-    { size: '15 мл', price: Math.round(newPrice * 2.65 / 50) * 50 },
-    { size: '30 мл', price: Math.round(newPrice * 4.9 / 100) * 100 }
-  ];
+  item.volumes = buildVolumes(newPrice);
   savePerfumesToStorage();
   renderCatalog();
   renderOwnerPerfumesList();
@@ -666,44 +690,27 @@ function deletePerfume(id) {
 function addNewPerfume() {
   const brand = document.getElementById('newPerfumeBrand').value.trim();
   const title = document.getElementById('newPerfumeTitle').value.trim();
-  const type = document.getElementById('newPerfumeType').value;
+  const type = (document.getElementById('newPerfumeType') || {}).value || 'decant';
   const gender = document.getElementById('newPerfumeGender').value;
-  const image = document.getElementById('newPerfumeImg').value.trim();
+  const imageUrlInput = (document.getElementById('newPerfumeImg') || {value:''}).value.trim();
+  const image = ownerPhotoDataUrl || imageUrlInput;
   const price = parseInt(document.getElementById('newPerfumePrice').value, 10);
   const badge = document.getElementById('newPerfumeBadge').value.trim() || 'Новинка';
-  const desc = document.getElementById('newPerfumeDesc').value.trim() || 'Эксклюзивный аромат в коллекции MALLEEVA.';
+  const desc = document.getElementById('newPerfumeDesc').value.trim() || 'Оригинальный аромат в коллекции MALLEEVA.';
 
-  if (!brand || !title || !image || !price || price <= 0) {
-    showToast('Заполните бренд, название, фото и цену');
+  if (!brand || !title || !price || price <= 0) {
+    showToast('Заполните бренд, название и цену');
     return;
   }
 
   const id = (brand + '-' + title).toLowerCase().replace(/[^a-z0-9а-яё]+/gi, '-').replace(/^-|-$/g, '') + '-' + Date.now().toString().slice(-4);
-
-  // Auto-generate volumes based on base price (5ml)
-  const p5 = price;
-  const p10 = Math.round(price * 1.85 / 50) * 50;
-  const p15 = Math.round(price * 2.65 / 50) * 50;
-  const p30 = Math.round(price * 4.9 / 100) * 100;
-
   const newPerfume = {
-    id,
-    brand,
-    title,
-    type,
-    gender,
-    topNotes: 'Уточняется',
-    heartNotes: 'Уточняется',
-    baseNotes: 'Уточняется',
+    id, brand, title, type, gender,
+    topNotes: 'Верхние ноты', heartNotes: 'Ноты сердца', baseNotes: 'Базовые ноты',
     description: desc,
-    basePrice: p5,
-    volumes: [
-      { size: '5 мл', price: p5 },
-      { size: '10 мл', price: p10 },
-      { size: '15 мл', price: p15 },
-      { size: '30 мл', price: p30 }
-    ],
-    image,
+    basePrice: price,
+    volumes: buildVolumes(price),
+    image: image || '',
     badge
   };
 
@@ -712,12 +719,11 @@ function addNewPerfume() {
   renderCatalog();
   renderOwnerPerfumesList();
 
-  // Clear form
-  ['newPerfumeBrand','newPerfumeTitle','newPerfumeImg','newPerfumePrice','newPerfumeBadge','newPerfumeDesc'].forEach(id => {
-    const el = document.getElementById(id);
+  ['newPerfumeBrand','newPerfumeTitle','newPerfumeImg','newPerfumePrice','newPerfumeBadge','newPerfumeDesc'].forEach(fid => {
+    const el = document.getElementById(fid);
     if (el) el.value = '';
   });
-
+  clearOwnerPhoto();
   showToast(`«${title}» добавлен в каталог`);
 }
 
@@ -840,9 +846,46 @@ function setupEventListeners() {
   if (ownerLoginSubmitBtn) ownerLoginSubmitBtn.addEventListener('click', ownerLogin);
   if (ownerLogoutBtn) ownerLogoutBtn.addEventListener('click', ownerLogout);
   if (addNewPerfumeBtn) addNewPerfumeBtn.addEventListener('click', addNewPerfume);
+  const ownerPhotoFile = document.getElementById('newPerfumePhotoFile');
+  if (ownerPhotoFile) ownerPhotoFile.addEventListener('change', (e) => handleOwnerPhotoFile(e.target.files && e.target.files[0]));
 }
 
 // --- UTILITY FUNCTIONS ---
+function buildVolumes(base5ml) {
+  const p3 = Math.max(500, Math.round(base5ml * 0.65 / 50) * 50);
+  const p5 = base5ml;
+  const p15 = Math.round(base5ml * 2.65 / 50) * 50;
+  const p20 = Math.round(base5ml * 3.4 / 100) * 100;
+  const p30 = Math.round(base5ml * 4.9 / 100) * 100;
+  return [
+    { size: '3 мл', price: p3 },
+    { size: '5 мл', price: p5 },
+    { size: '15 мл', price: p15 },
+    { size: '20 мл', price: p20 },
+    { size: '30 мл', price: p30 }
+  ];
+}
+
+function normalizePerfumeVolumes(item) {
+  if (!item) return item;
+  const has3 = item.volumes && item.volumes.some(v => String(v.size).includes('3'));
+  const has20 = item.volumes && item.volumes.some(v => String(v.size).includes('20'));
+  if (!has3 || !has20) {
+    const base = Number(item.basePrice) || (item.volumes && item.volumes[0] && Number(item.volumes[0].price)) || 1500;
+    item.basePrice = base;
+    item.volumes = buildVolumes(base);
+  }
+  return item;
+}
+
+function productHasPhoto(p) {
+  if (!p || !p.image) return false;
+  const img = String(p.image).trim();
+  if (!img) return false;
+  if (img.includes('images.unsplash.com')) return false;
+  return true;
+}
+
 function formatPrice(num) {
   return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 }
@@ -858,7 +901,7 @@ function getGenderLabel(gender) {
 
 function getTypeLabel(type) {
   switch (type) {
-    case 'decant': return 'Распив от 5 мл';
+    case 'decant': return 'Распив от 3 мл';
     case 'pour': return 'Разлив';
     case 'niche': return 'Нишевый';
     case 'set': return 'Подарочный сет';
