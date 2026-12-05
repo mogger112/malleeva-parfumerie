@@ -464,10 +464,12 @@ function updateCartUI() {
   cartItemsList.innerHTML = currentState.cart.map(item => {
     const itemTotal = item.price * item.quantity;
     totalPrice += itemTotal;
+    const product = PERFUMES_DATA.find(p => p.id === item.id) || item;
+    const miniBottle = renderBottleVisual(product, 'mini');
 
     return `
       <div class="cart-item">
-        <img src="${item.image}" alt="${item.title}" class="cart-item-img" />
+        <div class="cart-item-img cart-item-bottle">${miniBottle}</div>
         <div class="cart-item-info">
           <div class="cart-item-title">${item.title}</div>
           <div class="cart-item-meta">${item.brand} • ${item.volume} (${item.quantity} шт)</div>

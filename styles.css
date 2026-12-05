@@ -1613,6 +1613,17 @@ html:not(.dark) .moon-icon {
   border-radius: 8px;
   padding: 4px;
 }
+.cart-item-bottle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.cart-item-bottle .bottle-svg-clean {
+  height: 54px;
+  width: auto;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+}
 
 .cart-item-info {
   flex-grow: 1;
