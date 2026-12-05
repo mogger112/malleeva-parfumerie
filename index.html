@@ -132,8 +132,87 @@
 
         <div class="hero-visual-card glass-card">
           <div class="liquid-shine"></div>
-          <div class="hero-bottle-container">
-            <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=1000&auto=format&fit=crop" alt="Селективный парфюм крупным планом" class="hero-bottle-img" />
+          <div class="hero-bottle-container spray-scene">
+            <!-- Animated Perfume Bottle (pure CSS/SVG, no photo background) -->
+            <div class="spray-bottle" aria-label="Анимированный флакон духов MALLEEVA">
+              <svg class="bottle-svg" viewBox="0 0 220 360" xmlns="http://www.w3.org/2000/svg" role="img">
+                <defs>
+                  <linearGradient id="glassBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#f8e7b0;stop-opacity:0.95" />
+                    <stop offset="35%" style="stop-color:#d8b64a;stop-opacity:0.75" />
+                    <stop offset="70%" style="stop-color:#8a6518;stop-opacity:0.85" />
+                    <stop offset="100%" style="stop-color:#f3d97a;stop-opacity:0.9" />
+                  </linearGradient>
+                  <linearGradient id="glassHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.75" />
+                    <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0" />
+                  </linearGradient>
+                  <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#3a3f4f;stop-opacity:1" />
+                    <stop offset="50%" style="stop-color:#1a1f2e;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#4b5268;stop-opacity:1" />
+                  </linearGradient>
+                  <linearGradient id="liquidGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color:#f0d77a;stop-opacity:0.55" />
+                    <stop offset="100%" style="stop-color:#b8861a;stop-opacity:0.35" />
+                  </linearGradient>
+                  <filter id="softGlow" x="-20%" y="-10%" width="140%" height="130%">
+                    <feGaussianBlur stdDeviation="4" result="blur"/>
+                    <feMerge>
+                      <feMergeNode in="blur"/>
+                      <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <!-- Spray mist (animated) -->
+                <g class="spray-mist-group">
+                  <ellipse class="mist mist-1" cx="168" cy="72" rx="10" ry="6" fill="rgba(255,255,255,0.55)"/>
+                  <ellipse class="mist mist-2" cx="190" cy="64" rx="8" ry="5" fill="rgba(255,255,255,0.45)"/>
+                  <ellipse class="mist mist-3" cx="205" cy="78" rx="7" ry="4" fill="rgba(255,255,255,0.4)"/>
+                  <ellipse class="mist mist-4" cx="182" cy="86" rx="6" ry="4" fill="rgba(255,255,255,0.35)"/>
+                  <ellipse class="mist mist-5" cx="215" cy="58" rx="5" ry="3" fill="rgba(255,255,255,0.3)"/>
+                  <ellipse class="mist mist-6" cx="198" cy="95" rx="5" ry="3" fill="rgba(255,255,255,0.28)"/>
+                </g>
+
+                <!-- Cap -->
+                <g class="bottle-cap-group">
+                  <rect x="82" y="18" width="56" height="70" rx="6" fill="url(#capGrad)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+                  <rect x="86" y="22" width="10" height="60" rx="3" fill="rgba(255,255,255,0.08)"/>
+                  <!-- Nozzle / sprayer -->
+                  <rect x="128" y="52" width="28" height="10" rx="3" fill="url(#capGrad)" stroke="rgba(255,255,255,0.2)" stroke-width="0.8"/>
+                  <rect x="152" y="54" width="6" height="6" rx="1.5" fill="#5a6075"/>
+                </g>
+
+                <!-- Neck -->
+                <rect x="96" y="86" width="28" height="28" rx="2" fill="rgba(210,180,90,0.55)" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+                <rect x="92" y="108" width="36" height="10" rx="2" fill="rgba(180,150,70,0.7)" stroke="rgba(255,255,255,0.2)" stroke-width="0.8"/>
+
+                <!-- Bottle body (glass) -->
+                <g filter="url(#softGlow)">
+                  <rect x="45" y="115" width="130" height="210" rx="10" fill="url(#glassBody)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+                  <!-- Inner liquid -->
+                  <rect x="52" y="165" width="116" height="152" rx="6" fill="url(#liquidGrad)"/>
+                  <!-- Glass highlight left -->
+                  <rect x="52" y="122" width="18" height="190" rx="6" fill="url(#glassHighlight)" opacity="0.55"/>
+                  <!-- Glass highlight thin -->
+                  <rect x="145" y="130" width="6" height="150" rx="3" fill="rgba(255,255,255,0.12)"/>
+                  <!-- Top reflection line -->
+                  <line x1="60" y1="128" x2="160" y2="128" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+                </g>
+
+                <!-- Label area -->
+                <rect x="68" y="200" width="84" height="70" rx="2" fill="rgba(10,12,20,0.18)" stroke="rgba(255,255,255,0.25)" stroke-width="0.8"/>
+                <text x="110" y="228" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="11" font-weight="700" fill="#1a1408" letter-spacing="2">MALLEEVA</text>
+                <text x="110" y="244" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="5.5" fill="#2a2010" letter-spacing="2.5">PARFUMERIE</text>
+                <line x1="82" y1="252" x2="138" y2="252" stroke="rgba(30,20,5,0.35)" stroke-width="0.6"/>
+                <text x="110" y="264" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="5" fill="#3a2a10" letter-spacing="1.5">EAU DE PARFUM</text>
+
+                <!-- Bottom glass edge -->
+                <rect x="55" y="310" width="110" height="8" rx="2" fill="rgba(255,255,255,0.12)"/>
+              </svg>
+              <div class="bottle-shadow"></div>
+            </div>
             <div class="bottle-glow"></div>
           </div>
           <div class="hero-floating-tag glass-pill">
