@@ -4,13 +4,13 @@
 
 :root {
   /* Theme: Dark Liquid Glass (MALLEEVA) - balanced dark */
-  --bg-primary: #080c15;
-  --bg-secondary: rgba(18, 24, 40, 0.72);
-  --bg-tertiary: rgba(255, 255, 255, 0.04);
+  --bg-primary: #060a12;
+  --bg-secondary: rgba(14, 20, 35, 0.74);
+  --bg-tertiary: rgba(255, 255, 255, 0.035);
   
-  --glass-bg: rgba(20, 26, 45, 0.42);
-  --glass-card-bg: rgba(24, 32, 54, 0.38);
-  --glass-card-hover: rgba(38, 48, 78, 0.54);
+  --glass-bg: rgba(18, 24, 42, 0.44);
+  --glass-card-bg: rgba(20, 28, 48, 0.4);
+  --glass-card-hover: rgba(34, 44, 72, 0.56);
   --glass-border: rgba(255, 255, 255, 0.1);
   --glass-border-hover: rgba(212, 175, 55, 0.36);
   --glass-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.35);
@@ -53,6 +53,10 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+img, svg, video {
+  max-width: 100%;
 }
 
 html {
@@ -1879,184 +1883,309 @@ html:not(.dark) .moon-icon {
 }
 
 @media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+  }
+  body {
+    width: 100%;
+  }
   .container {
-    padding: 0 16px;
+    padding: 0 14px;
+    max-width: 100%;
+  }
+  img, svg {
+    max-width: 100%;
   }
   .glass-header {
-    padding: 12px 0;
+    padding: 10px 0;
   }
   .header-content {
-    gap: 10px;
+    gap: 8px;
   }
+  .logo-text { min-width: 0; }
   .brand-name {
-    font-size: 1rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
   }
   .brand-sub {
-    font-size: 0.58rem;
+    font-size: 0.54rem;
+    letter-spacing: 0.16em;
   }
   .logo-mark {
-    width: 36px;
-    height: 36px;
-    font-size: 1.1rem;
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+    flex-shrink: 0;
   }
   .header-actions {
-    gap: 8px;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    width: 40px;
+    height: 40px;
   }
   .cart-btn .cart-text {
     display: none;
   }
   .cart-btn {
-    padding: 10px 12px;
+    padding: 8px 10px;
+    gap: 6px;
   }
 
-  /* Keep desktop-like structure but scaled down */
+  /* Minimal, clean hero (no overflow) */
   .hero-section {
-    padding: 28px 0 40px;
+    padding: 18px 0 28px;
   }
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 14px;
   }
   .hero-text-block {
-    padding: 24px;
+    padding: 18px;
+  }
+  .pill-badge {
+    font-size: 0.75rem;
+    padding: 6px 10px;
+    margin-bottom: 14px;
   }
   .hero-title {
-    font-size: 2rem;
+    font-size: 1.75rem;
     line-height: 1.2;
+    margin-bottom: 12px;
+    word-break: break-word;
   }
   .hero-description {
-    font-size: 0.98rem;
-    margin-bottom: 24px;
+    font-size: 0.92rem;
+    margin-bottom: 18px;
+    line-height: 1.55;
   }
   .hero-stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
     align-items: start;
+    padding: 14px 0;
+    margin-bottom: 18px;
   }
-  .stat-divider {
-    display: none;
-  }
+  .stat-divider { display: none; }
   .stat-num {
-    font-size: 1.2rem;
+    font-size: 1.05rem;
   }
   .stat-label {
-    font-size: 0.72rem;
-    line-height: 1.3;
+    font-size: 0.68rem;
+    line-height: 1.25;
   }
   .hero-cta-group {
-    flex-direction: row;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
   }
   .hero-cta-group .glass-btn {
-    flex: 1 1 180px;
+    width: 100%;
+    padding: 11px 10px;
+    font-size: 0.82rem;
+    gap: 6px;
   }
   .hero-visual-card {
-    height: 360px;
-    padding: 20px;
+    height: 300px;
+    padding: 16px;
   }
   .spray-bottle {
-    width: 240px;
+    width: 210px;
   }
   .hero-floating-tag {
-    left: 16px;
-    bottom: 16px;
+    left: 12px;
+    bottom: 12px;
+    padding: 8px 12px;
   }
+  .tag-title { font-size: 0.82rem; }
+  .tag-sub { font-size: 0.68rem; }
 
-  /* Catalog controls */
+  /* Catalog - minimal, premium, 2 cards per row */
   .catalog-section {
-    padding: 50px 0;
+    padding: 34px 0;
+  }
+  .section-header {
+    margin-bottom: 22px;
+  }
+  .section-subtitle {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
   }
   .section-title {
-    font-size: 2rem;
+    font-size: 1.7rem;
+    margin-bottom: 10px;
+  }
+  .section-desc {
+    font-size: 0.9rem;
   }
   .catalog-controls {
-    padding: 16px;
+    padding: 12px;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .search-box input {
+    padding: 12px 14px 12px 42px;
+    font-size: 0.9rem;
   }
   .filter-group {
     align-items: flex-start;
+    gap: 8px;
   }
   .filter-label {
     min-width: auto;
+    font-size: 0.8rem;
   }
+  .filter-pills {
+    gap: 6px;
+  }
+  .filter-btn {
+    padding: 7px 12px;
+    font-size: 0.78rem;
+  }
+  .results-info {
+    margin-bottom: 14px;
+    font-size: 0.85rem;
+  }
+
   .catalog-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    gap: 10px;
+  }
+  .perfume-card {
+    border-radius: 18px;
   }
   .perfume-image-wrapper {
-    height: 210px;
-    padding: 10px;
+    height: 170px;
+    padding: 10px 8px;
   }
   .bottle-svg-clean {
-    height: 190px;
+    height: 150px;
+  }
+  .perfume-card:hover .bottle-svg-clean {
+    transform: none;
+  }
+  .perfume-badges {
+    top: 8px;
+    left: 8px;
+  }
+  .perfume-badges .glass-pill {
+    font-size: 0.65rem;
+    padding: 4px 8px;
   }
   .perfume-content {
-    padding: 16px;
+    padding: 12px;
+  }
+  .perfume-brand {
+    font-size: 0.62rem;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .perfume-title {
-    font-size: 1.05rem;
+    font-size: 0.95rem;
+    line-height: 1.25;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .perfume-category {
+    font-size: 0.72rem;
+    margin-bottom: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .perfume-footer {
+    padding-top: 10px;
+    gap: 8px;
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
+  }
+  .perfume-price {
+    font-size: 0.98rem;
   }
   .card-action-btn {
     width: 100%;
+    padding: 9px 10px;
+    font-size: 0.78rem;
   }
 
+  /* Other sections compact */
+  .about-section, .delivery-section, .contacts-section {
+    padding: 34px 0;
+  }
+  .decant-info-section {
+    padding: 20px 0 34px;
+  }
   .decant-card, .delivery-container, .contacts-card {
-    padding: 24px;
+    padding: 18px;
+  }
+  .decant-text h2, .contacts-info h2 {
+    font-size: 1.6rem;
   }
   .features-grid, .delivery-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
+  .feature-card { padding: 22px; }
+  .delivery-card { padding: 20px; }
   .contact-links {
     flex-direction: column;
   }
   .contact-btn {
     width: 100%;
+    justify-content: center;
   }
-  .map-card {
-    padding: 18px;
-  }
-  .map-info h2 {
-    font-size: 1.7rem;
-  }
-  .map-frame-wrap, .map-frame {
-    min-height: 260px;
-  }
+  .contacts-details { padding: 18px; }
+  .map-section { padding: 20px 0 10px; }
+  .map-card { padding: 16px; gap: 16px; }
+  .map-info h2 { font-size: 1.5rem; }
+  .map-frame-wrap, .map-frame { min-height: 240px; }
 
-  /* Modal: keep two-column feel on larger phones? no, stack but compact */
+  /* Modal: compact, no overflow */
+  .modal-backdrop, .cart-drawer-backdrop {
+    padding: 10px;
+  }
   .glass-modal {
-    padding: 18px;
-    max-height: calc(100vh - 16px);
+    padding: 16px;
+    max-height: calc(100vh - 20px);
+    width: 100%;
   }
   .modal-body-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 14px;
   }
   .modal-visual {
-    height: 220px;
-  }
-  .bottle-visual-modal .bottle-svg-clean {
     height: 200px;
   }
+  .bottle-visual-modal .bottle-svg-clean {
+    height: 185px;
+  }
   .modal-title {
-    font-size: 1.6rem;
+    font-size: 1.45rem;
+  }
+  .modal-description-text { font-size: 0.88rem; }
+  .volume-options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
   .modal-price-row {
     flex-direction: column;
     align-items: flex-start;
-    gap: 14px;
+    gap: 12px;
   }
-  .add-cart-btn {
-    width: 100%;
-  }
+  .add-cart-btn { width: 100%; }
 
-  /* Cart drawer full width on mobile */
+  /* Cart drawer full width */
   .cart-drawer {
     max-width: 100%;
+    width: 100%;
+    padding: 18px;
   }
 
   .footer-content {
@@ -2067,29 +2196,51 @@ html:not(.dark) .moon-icon {
 }
 
 @media (max-width: 480px) {
+  .container {
+    padding: 0 12px;
+  }
+  .hero-title {
+    font-size: 1.55rem;
+  }
   .hero-stats {
-    grid-template-columns: 1fr;
-    gap: 10px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
   }
+  .stat-num { font-size: 0.95rem; }
+  .stat-label { font-size: 0.62rem; }
   .hero-cta-group {
-    flex-direction: column;
-  }
-  .hero-cta-group .glass-btn {
-    width: 100%;
-  }
-  .catalog-grid {
     grid-template-columns: 1fr;
+  }
+  .hero-visual-card {
+    height: 270px;
+  }
+  .spray-bottle { width: 190px; }
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
   .perfume-image-wrapper {
-    height: 240px;
+    height: 150px;
   }
   .bottle-svg-clean {
-    height: 220px;
+    height: 132px;
   }
-  .volume-options-grid {
-    flex-wrap: wrap;
+  .perfume-content {
+    padding: 10px;
   }
-  .vol-option-btn {
-    flex: 1 1 calc(50% - 10px);
+  .perfume-title { font-size: 0.88rem; }
+  .perfume-brand { font-size: 0.58rem; }
+  .perfume-category { font-size: 0.66rem; margin-bottom: 8px; }
+  .perfume-price { font-size: 0.9rem; }
+  .card-action-btn { font-size: 0.72rem; padding: 8px 6px; }
+}
+
+@media (max-width: 380px) {
+  .catalog-grid {
+    gap: 6px;
   }
+  .perfume-image-wrapper { height: 138px; }
+  .bottle-svg-clean { height: 120px; }
+  .perfume-content { padding: 9px; }
+  .perfume-title { font-size: 0.82rem; }
 }
