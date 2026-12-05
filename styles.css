@@ -1587,25 +1587,28 @@ html:not(.dark) .moon-icon {
 /* ==========================================================================
    MOBILE NAV DRAWER
    ========================================================================== */
-.glass-drawer {
+.mobile-nav-drawer {
   position: fixed;
   top: 0;
   left: 0;
   width: 300px;
   height: 100vh;
-  background: rgba(15, 18, 30, 0.95);
+  background: rgba(10, 12, 20, 0.96);
   backdrop-filter: blur(30px);
   z-index: 1001;
   padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 24px;
-  transition: transform 0.4s ease;
+  transition: transform 0.4s ease, visibility 0.4s ease;
   border-right: 1px solid var(--glass-border);
+  transform: translateX(0);
 }
 
 .mobile-nav-drawer.hidden {
   transform: translateX(-100%);
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .mobile-nav-links {

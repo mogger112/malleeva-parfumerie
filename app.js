@@ -428,15 +428,16 @@ function sendOrder(messenger) {
     itemsText += `${index + 1}. *${item.title}* (${item.volume}) — ${item.quantity} шт x ${formatPrice(item.price)} ₽ = ${formatPrice(sum)} ₽\n`;
   });
 
-  const message = `✨ *НОВЫЙ ЗАКАЗ — MALLEEVA PARFUMERIE* ✨\n\n` +
-    `👤 *Имя:* ${name}\n` +
-    `📞 *Телефон:* ${phone}\n` +
-    `🚚 *Способ доставки:* ${delivery}\n` +
+  const message =
+    `НОВЫЙ ЗАКАЗ — MALLEEVA PARFUMERIE\n\n` +
+    `Имя: ${name}\n` +
+    `Телефон: ${phone}\n` +
+    `Доставка: ${delivery}\n` +
     `-----------------------------------\n` +
-    `🛍️ *Состав заказа:*\n${itemsText}` +
+    `Состав заказа:\n${itemsText}` +
     `-----------------------------------\n` +
-    `💰 *ИТОГО К ОПЛАТЕ: ${formatPrice(totalPrice)} ₽*\n\n` +
-    `Здравствуйте! Хочу оформить данный заказ. Жду подтверждения!`;
+    `ИТОГО: ${formatPrice(totalPrice)} ₽\n\n` +
+    `Здравствуйте! Хочу оформить данный заказ.`;
 
   const encodedMessage = encodeURIComponent(message);
 
