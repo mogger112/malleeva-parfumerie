@@ -1,0 +1,597 @@
+﻿<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MALLEEVA — Селективная парфюмерия & Распив</title>
+  <meta name="description" content="Эксклюзивная селективная парфюмерия и распив оригинальных ароматов MALLEEVA в премиальном дизайне Liquid Glass." />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Feather / Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Liquid Glass Background Canvas & Orbs -->
+  <div class="ambient-background">
+    <div class="glass-orb orb-1"></div>
+    <div class="glass-orb orb-2"></div>
+    <div class="glass-orb orb-3"></div>
+    <div class="glass-orb orb-4"></div>
+    <div class="ambient-mesh"></div>
+  </div>
+
+  <!-- Header / Navigation Bar -->
+  <header class="glass-header">
+    <div class="container header-content">
+      <a href="#" class="brand-logo">
+        <span class="logo-mark">M</span>
+        <div class="logo-text">
+          <span class="brand-name">MALLEEVA</span>
+          <span class="brand-sub">PARFUMERIE</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#catalog" class="nav-link active"><i data-lucide="sparkles"></i> Каталог</a>
+        <a href="#decant-info" class="nav-link"><i data-lucide="droplet"></i> О распиве</a>
+        <a href="#about" class="nav-link"><i data-lucide="award"></i> Гарантии</a>
+        <a href="#delivery" class="nav-link"><i data-lucide="truck"></i> Доставка</a>
+        <a href="#contacts" class="nav-link"><i data-lucide="phone-call"></i> Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Owner Login Button -->
+        <button id="ownerLoginBtn" class="glass-btn icon-btn" title="Панель владельца MALLEEVA">
+          <i data-lucide="lock"></i>
+        </button>
+
+        <!-- Theme Selector (Dark/Light Liquid Glass) -->
+        <button id="themeToggle" class="glass-btn icon-btn" title="Сменить тему">
+          <i data-lucide="sun" class="sun-icon"></i>
+          <i data-lucide="moon" class="moon-icon"></i>
+        </button>
+
+        <!-- Cart Trigger Button -->
+        <button id="openCartBtn" class="glass-btn cart-btn">
+          <i data-lucide="shopping-bag"></i>
+          <span class="cart-text">Корзина</span>
+          <span id="cartBadge" class="cart-badge">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" class="glass-btn icon-btn mobile-only">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Navigation -->
+  <div id="mobileDrawer" class="glass-drawer mobile-nav-drawer hidden">
+    <div class="drawer-header">
+      <span class="brand-name">MALLEEVA</span>
+      <button id="closeMobileMenu" class="glass-btn icon-btn"><i data-lucide="x"></i></button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#catalog" class="mobile-link"><i data-lucide="sparkles"></i> Каталог ароматов</a>
+      <a href="#decant-info" class="mobile-link"><i data-lucide="droplet"></i> Что такое распив?</a>
+      <a href="#about" class="mobile-link"><i data-lucide="award"></i> Гарантия подлинности</a>
+      <a href="#delivery" class="mobile-link"><i data-lucide="truck"></i> Доставка и оплата</a>
+      <a href="#contacts" class="mobile-link"><i data-lucide="phone-call"></i> Контакты</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-text-block glass-card hero-glass">
+          <div class="pill-badge">
+            <span class="pill-dot"></span> 100% Оригинальная селективная парфюмерия
+          </div>
+          <h1 class="hero-title">Искусство Аромата в Живом Стекле</h1>
+          <p class="hero-description">
+            Коллекция нишевых духов на разлив и в оригинальных флаконах от 5 мл. Прикоснитесь к роскоши высокой парфюмерии с доставкой по всей стране.
+          </p>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-num">50+</span>
+              <span class="stat-label">Культовых ароматов</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-num">от 5 мл</span>
+              <span class="stat-label">Удобный объём</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-num">100%</span>
+              <span class="stat-label">Оригинал</span>
+            </div>
+          </div>
+
+          <div class="hero-cta-group">
+            <a href="#catalog" class="glass-btn primary-glass-btn">
+              <span>Смотреть каталог</span>
+              <i data-lucide="arrow-right"></i>
+            </a>
+            <button id="quickConsultationBtn" class="glass-btn secondary-glass-btn">
+              <i data-lucide="message-circle"></i>
+              <span>Подбор аромата</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-visual-card glass-card">
+          <div class="liquid-shine"></div>
+          <div class="hero-bottle-container">
+            <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=1000&auto=format&fit=crop" alt="Селективный парфюм крупным планом" class="hero-bottle-img" />
+            <div class="bottle-glow"></div>
+          </div>
+          <div class="hero-floating-tag glass-pill">
+            <i data-lucide="star" class="star-icon"></i>
+            <div>
+              <div class="tag-title">MALLEEVA Selection</div>
+              <div class="tag-sub">Maison Francis Kurkdjian</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalog" class="catalog-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">КОЛЛЕКЦИЯ АРОМАТОВ</span>
+          <h2 class="section-title">Каталог Духов Крупным Планом</h2>
+          <p class="section-desc">Выберите флакон, чтобы рассмотреть ароматическую пирамиду, выбрать объём распива и добавить в заказ.</p>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="catalog-controls glass-card">
+          <!-- Search Bar -->
+          <div class="search-box">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" id="searchInput" placeholder="Поиск по названию, бренду или нотам (например: Ваниль, Tom Ford, Уд)..." />
+            <button id="clearSearchBtn" class="clear-search-btn hidden"><i data-lucide="x"></i></button>
+          </div>
+
+          <!-- Type Filters -->
+          <div class="filter-group">
+            <span class="filter-label"><i data-lucide="layers"></i> Тип:</span>
+            <div class="filter-pills" id="typeFilters">
+              <button class="glass-pill filter-btn active" data-type="all">Все</button>
+              <button class="glass-pill filter-btn" data-type="decant">Распив</button>
+              <button class="glass-pill filter-btn" data-type="pour">Разлив</button>
+              <button class="glass-pill filter-btn" data-type="niche">Нишевые</button>
+              <button class="glass-pill filter-btn" data-type="set">Наборы</button>
+            </div>
+          </div>
+
+          <!-- Gender Filters -->
+          <div class="filter-group">
+            <span class="filter-label"><i data-lucide="users"></i> Для кого:</span>
+            <div class="filter-pills" id="genderFilters">
+              <button class="glass-pill filter-btn active" data-gender="all">Все</button>
+              <button class="glass-pill filter-btn" data-gender="unisex">Унисекс</button>
+              <button class="glass-pill filter-btn" data-gender="female">Женские</button>
+              <button class="glass-pill filter-btn" data-gender="male">Мужские</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Filter Indicator Bar -->
+        <div id="resultsInfo" class="results-info">
+          Найдено ароматов: <span id="resultsCount">0</span>
+        </div>
+
+        <!-- Catalog Cards Grid -->
+        <div id="catalogGrid" class="catalog-grid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="emptyState" class="empty-state glass-card hidden">
+          <i data-lucide="sparkles" class="empty-icon"></i>
+          <h3>Ароматы не найдены</h3>
+          <p>Попробуйте изменить параметры поиска или сбросить фильтры.</p>
+          <button id="resetFiltersBtn" class="glass-btn primary-glass-btn">Сбросить фильтры</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Decant Info Section (О распиве) -->
+    <section id="decant-info" class="decant-info-section">
+      <div class="container">
+        <div class="glass-card decant-card">
+          <div class="decant-text">
+            <span class="section-subtitle">УДОБНО И ДОСТУПНО</span>
+            <h2>Что такое распив оригиналов?</h2>
+            <p>
+              Распив — это деление одного оригинального флакона большого объёма на маленькие удобные атомайзеры (5, 10, 15, 30 мл). Вы получаете 100% чистый оригинальный парфюм без переплаты за весь флакон.
+            </p>
+            <div class="decant-benefits">
+              <div class="benefit-item">
+                <div class="benefit-icon"><i data-lucide="check-circle-2"></i></div>
+                <div>
+                  <strong>Попробуйте перед покупкой</strong>
+                  <span>Протестируйте шлейф и стойкость аромата на своей коже в течение нескольких недель.</span>
+                </div>
+              </div>
+              <div class="benefit-item">
+                <div class="benefit-icon"><i data-lucide="shield-check"></i></div>
+                <div>
+                  <strong>Итальянские стеклянные атомайзеры</strong>
+                  <span>Используем флакончики из прочного стекла с качественным мелкодисперсным распылителем.</span>
+                </div>
+              </div>
+              <div class="benefit-item">
+                <div class="benefit-icon"><i data-lucide="compass"></i></div>
+                <div>
+                  <strong>Коллекция под любое настроение</strong>
+                  <span>Соберите гардероб из 5-10 роскошных ароматов по цене одного полного флакона.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="decant-visual">
+            <div class="volume-showcase">
+              <div class="volume-box">
+                <span class="vol-size">5 мл</span>
+                <span class="vol-desc">~ 75 пшиков</span>
+              </div>
+              <div class="volume-box highlight">
+                <span class="vol-size">10 мл</span>
+                <span class="vol-desc">~ 150 пшиков</span>
+              </div>
+              <div class="volume-box">
+                <span class="vol-size">15 мл</span>
+                <span class="vol-desc">~ 225 пшиков</span>
+              </div>
+              <div class="volume-box">
+                <span class="vol-size">30 мл</span>
+                <span class="vol-desc">~ 450 пшиков</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Guarantees Section -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">НАДЁЖНОСТЬ И СТАНДАРТЫ</span>
+          <h2 class="section-title">Почему выбирать MALLEEVA</h2>
+        </div>
+
+        <div class="features-grid">
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrapper">
+              <i data-lucide="award"></i>
+            </div>
+            <h3>Только 100% Оригиналы</h3>
+            <p>Работаем исключительно с официальными дистрибьюторами. Никаких подделок или аналогов.</p>
+          </div>
+
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrapper">
+              <i data-lucide="sparkle"></i>
+            </div>
+            <h3>Стерильный процесс</h3>
+            <p>Отбор ароматов производится строго с помощью медицинских инструментов в стерильных условиях.</p>
+          </div>
+
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrapper">
+              <i data-lucide="package-check"></i>
+            </div>
+            <h3>Надёжная упаковка</h3>
+            <p>Каждый заказик отправляется в многослойной воздушно-пупырчатой защите и эстетичной коробочке.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery & Payment Section -->
+    <section id="delivery" class="delivery-section">
+      <div class="container">
+        <div class="glass-card delivery-container">
+          <div class="section-header align-left">
+            <span class="section-subtitle">СЕРВИС И ДОСТАВКА</span>
+            <h2>Быстрая и Бережная Доставка</h2>
+          </div>
+
+          <div class="delivery-grid">
+            <div class="delivery-card">
+              <i data-lucide="truck"></i>
+              <h4>СДЭК / Почта России</h4>
+              <p>Доставка в любой город от 2-4 дней. Трек-номер предоставляется сразу после отправки.</p>
+            </div>
+            <div class="delivery-card">
+              <i data-lucide="zap"></i>
+              <h4>Экспресс по городу</h4>
+              <p>Курьерская доставка день-в-день для срочных подарков и приятных покупок.</p>
+            </div>
+            <div class="delivery-card">
+              <i data-lucide="credit-card"></i>
+              <h4>Удобная оплата</h4>
+              <p>Оплата переводом, картой или СБП после подтверждения вашего заказа менеджером.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts & Order Info Section -->
+    <section id="contacts" class="contacts-section">
+      <div class="container">
+        <div class="glass-card contacts-card">
+          <div class="contacts-info">
+            <span class="section-subtitle">СВЯЖИТЕСЬ С НАМИ</span>
+            <h2>Остались вопросы или нужна консультация?</h2>
+            <p>Наш парфюмерный стилист ответит на все вопросы и поможет подобрать аромат под ваш образ и настроение.</p>
+            
+            <div class="contact-links">
+              <a href="https://wa.me/79064815646" target="_blank" class="glass-btn contact-btn whatsapp">
+                <i data-lucide="message-square"></i>
+                <span>WhatsApp: +7 906 481-56-46</span>
+              </a>
+              <a href="https://t.me/+79064815646" target="_blank" class="glass-btn contact-btn telegram">
+                <i data-lucide="send"></i>
+                <span>Telegram: +7 906 481-56-46</span>
+              </a>
+            </div>
+            <div style="margin-top: 16px; color: var(--text-muted); font-size: 0.95rem;">
+              <i data-lucide="phone" style="width:16px;height:16px;display:inline;vertical-align:middle;color:var(--accent);"></i>
+              <strong style="color:var(--text-main);">Телефон:</strong> +7 (906) 481-56-46
+            </div>
+          </div>
+
+          <div class="contacts-details">
+            <div class="detail-row">
+              <i data-lucide="clock"></i>
+              <div>
+                <strong>Режим работы</strong>
+                <span>Ежедневно с 10:00 до 21:00</span>
+              </div>
+            </div>
+            <div class="detail-row">
+              <i data-lucide="phone-call"></i>
+              <div>
+                <strong>Телефон / WhatsApp / Telegram</strong>
+                <span>+7 (906) 481-56-46</span>
+              </div>
+            </div>
+            <div class="detail-row">
+              <i data-lucide="map-pin"></i>
+              <div>
+                <strong>Шоурум & Самовывоз</strong>
+                <span>По предварительной записи</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- OWNER PANEL MODAL -->
+  <div id="ownerModal" class="modal-backdrop hidden">
+    <div class="glass-modal modal-card owner-modal-card">
+      <button id="closeOwnerModalBtn" class="glass-btn icon-btn modal-close"><i data-lucide="x"></i></button>
+      
+      <div id="ownerAuthView">
+        <div class="section-header align-left" style="margin-bottom: 20px;">
+          <span class="section-subtitle">ПАНЕЛЬ УПРАВЛЕНИЯ</span>
+          <h2 style="font-size: 1.8rem;">Вход для владельца</h2>
+          <p>Введите пароль администратора для управления каталогом и ценами.</p>
+        </div>
+        <div class="checkout-form">
+          <input type="password" id="ownerPasswordInput" placeholder="Введите пароль (по умолчанию: admin)" class="glass-input" />
+          <button id="ownerLoginSubmitBtn" class="glass-btn primary-glass-btn checkout-btn">
+            <i data-lucide="lock"></i>
+            <span>Войти в панель</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="ownerDashboardView" class="hidden">
+        <div class="drawer-header" style="margin-bottom: 20px; padding-bottom: 12px;">
+          <div class="drawer-title">
+            <i data-lucide="shield-check"></i>
+            <h3>Управление каталогом MALLEEVA</h3>
+          </div>
+          <button id="ownerLogoutBtn" class="glass-btn" style="padding: 6px 14px; font-size: 0.85rem;">Выйти</button>
+        </div>
+
+        <!-- Add New Perfume Form -->
+        <div class="glass-card" style="padding: 20px; margin-bottom: 24px;">
+          <h4 style="margin-bottom: 14px; color: var(--accent); font-size: 1rem;"><i data-lucide="plus-circle"></i> Добавить новый парфюм</h4>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+            <input type="text" id="newPerfumeBrand" placeholder="Бренд (например: Tom Ford)" class="glass-input" />
+            <input type="text" id="newPerfumeTitle" placeholder="Название (например: Lost Cherry)" class="glass-input" />
+            <select id="newPerfumeType" class="glass-input">
+              <option value="decant">Распив от 5 мл</option>
+              <option value="pour">Разлив</option>
+              <option value="niche">Нишевый</option>
+              <option value="set">Набор</option>
+            </select>
+            <select id="newPerfumeGender" class="glass-input">
+              <option value="unisex">Унисекс</option>
+              <option value="female">Женский</option>
+              <option value="male">Мужской</option>
+            </select>
+            <input type="text" id="newPerfumeImg" placeholder="Ссылка на фото флакона (PNG/JPG без фона)" class="glass-input" style="grid-column: span 2;" />
+            <input type="number" id="newPerfumePrice" placeholder="Цена за 5 мл (в рублях)" class="glass-input" />
+            <input type="text" id="newPerfumeBadge" placeholder="Бейдж (например: Бестселлер)" class="glass-input" />
+          </div>
+          <textarea id="newPerfumeDesc" placeholder="Описание и пирамида аромата..." class="glass-input" style="width: 100%; height: 80px; resize: none; margin-bottom: 12px;"></textarea>
+          <button id="addNewPerfumeBtn" class="glass-btn primary-glass-btn" style="width: 100%; justify-content: center;">
+            <i data-lucide="plus"></i> Опубликовать в каталог
+          </button>
+        </div>
+
+        <!-- Existing Perfumes List with Delete -->
+        <h4 style="margin-bottom: 12px; font-size: 1rem;">Существующие товары в каталоге</h4>
+        <div id="ownerPerfumesList" style="max-height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 4px;">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="glass-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <span class="brand-name">MALLEEVA PARFUMERIE</span>
+        <p>Премиальная селективная парфюмерия в стиле Liquid Glass.</p>
+      </div>
+      <div class="footer-copy">
+        © 2026 MALLEEVA Parfumerie. Все права защищены. <br>
+        Телефон: +7 (906) 481-56-46 | WhatsApp & Telegram
+      </div>
+    </div>
+  </footer>
+
+  <!-- PRODUCT DETAIL MODAL (iOS Sheet Liquid Glass) -->
+  <div id="productModal" class="modal-backdrop hidden">
+    <div class="glass-modal modal-card">
+      <button id="closeModalBtn" class="glass-btn icon-btn modal-close"><i data-lucide="x"></i></button>
+
+      <div class="modal-body-grid">
+        <!-- Close-up Bottle Visual -->
+        <div class="modal-visual">
+          <div class="modal-bottle-glow"></div>
+          <img id="modalImg" src="" alt="Духи крупным планом" class="modal-bottle-img" />
+          <div id="modalBadge" class="modal-badge glass-pill">Оригинал</div>
+        </div>
+
+        <!-- Product Details -->
+        <div class="modal-details">
+          <span id="modalBrand" class="modal-brand">BRAND</span>
+          <h2 id="modalTitle" class="modal-title">Name</h2>
+          <p id="modalCategoryDesc" class="modal-category">Восточные • Древесные</p>
+
+          <!-- Notes Pyramid -->
+          <div class="notes-pyramid">
+            <h4><i data-lucide="sparkles"></i> Пирамида аромата</h4>
+            <div class="note-level">
+              <span class="note-tag top-note">Верхние:</span>
+              <span id="modalTopNotes" class="note-list">Бергамот, Шафран</span>
+            </div>
+            <div class="note-level">
+              <span class="note-tag heart-note">Сердце:</span>
+              <span id="modalHeartNotes" class="note-list">Жасмин, Еловая смола</span>
+            </div>
+            <div class="note-level">
+              <span class="note-tag base-note">База:</span>
+              <span id="modalBaseNotes" class="note-list">Серая амбра, Кедр</span>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p id="modalDescription" class="modal-description-text">
+            Описание аромата появится здесь...
+          </p>
+
+          <!-- Volume Selector -->
+          <div class="volume-selector-block">
+            <label><i data-lucide="droplets"></i> Выберите объём:</label>
+            <div id="volumeOptions" class="volume-options-grid">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Price & Action -->
+          <div class="modal-price-row">
+            <div>
+              <span class="price-label">Стоимость:</span>
+              <div id="modalPrice" class="price-value">0 ₽</div>
+            </div>
+            <button id="modalAddToCartBtn" class="glass-btn primary-glass-btn add-cart-btn">
+              <i data-lucide="shopping-bag"></i>
+              <span>Добавить в корзину</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOPPING CART DRAWER (Liquid Glass Sheet) -->
+  <div id="cartDrawer" class="cart-drawer-backdrop hidden">
+    <div class="glass-drawer cart-drawer">
+      <div class="drawer-header">
+        <div class="drawer-title">
+          <i data-lucide="shopping-bag"></i>
+          <h3>Ваша Корзина</h3>
+        </div>
+        <button id="closeCartBtn" class="glass-btn icon-btn"><i data-lucide="x"></i></button>
+      </div>
+
+      <!-- Cart Content -->
+      <div id="cartItemsList" class="cart-items-list">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Cart Empty State -->
+      <div id="cartEmptyState" class="cart-empty-state">
+        <i data-lucide="shopping-bag" class="cart-empty-icon"></i>
+        <h4>Ваша корзина пока пуста</h4>
+        <p>Выберите интересующий аромат в каталоге</p>
+      </div>
+
+      <!-- Cart Footer & Checkout -->
+      <div id="cartFooter" class="cart-footer glass-card">
+        <div class="cart-summary">
+          <span>Итого к оплате:</span>
+          <span id="cartTotalPrice" class="cart-total-price">0 ₽</span>
+        </div>
+
+        <!-- Checkout Form -->
+        <div class="checkout-form">
+          <input type="text" id="clientName" placeholder="Ваше Имя" class="glass-input" />
+          <input type="tel" id="clientPhone" placeholder="Ваш телефон (WhatsApp/Telegram)" class="glass-input" />
+          
+          <select id="deliveryMethod" class="glass-input">
+            <option value="СДЭК">Доставка СДЭК</option>
+            <option value="Почта России">Почта России</option>
+            <option value="Курьер">Курьерская доставка</option>
+            <option value="Самовывоз">Самовывоз (Москва)</option>
+          </select>
+        </div>
+
+        <div class="checkout-actions">
+          <button id="sendWhatsAppOrderBtn" class="glass-btn primary-glass-btn checkout-btn whatsapp-order">
+            <i data-lucide="message-square"></i>
+            <span>Заказать через WhatsApp</span>
+          </button>
+          <button id="sendTelegramOrderBtn" class="glass-btn secondary-glass-btn checkout-btn telegram-order">
+            <i data-lucide="send"></i>
+            <span>Заказать через Telegram</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Script File -->
+  <script src="app.js"></script>
+</body>
+</html>
+
