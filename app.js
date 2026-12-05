@@ -188,7 +188,7 @@ const modalAddToCartBtn = document.getElementById('modalAddToCartBtn');
 
 // Order Actions
 const sendWhatsAppOrderBtn = document.getElementById('sendWhatsAppOrderBtn');
-const sendTelegramOrderBtn = document.getElementById('sendTelegramOrderBtn');
+const sendInstagramOrderBtn = document.getElementById('sendInstagramOrderBtn');
 
 // Mobile Nav
 const mobileMenuBtn = document.getElementById('mobileMenuBtn');
@@ -500,7 +500,7 @@ function saveCart() {
   localStorage.setItem('elixir_cart', JSON.stringify(currentState.cart));
 }
 
-// --- ORDER GENERATION (WHATSAPP / TELEGRAM) ---
+// --- ORDER GENERATION (WHATSAPP / INSTAGRAM) ---
 function sendOrder(messenger) {
   if (currentState.cart.length === 0) {
     showToast('Ваша корзина пуста');
@@ -539,8 +539,27 @@ function sendOrder(messenger) {
 
   if (messenger === 'whatsapp') {
     window.open(`https://wa.me/79064815646?text=${encodedMessage}`, '_blank');
-  } else if (messenger === 'telegram') {
-    window.open(`https://t.me/malleeva?text=${encodedMessage}`, '_blank');
+  } else if (messenger === 'instagram') {
+    // Instagram doesn't support prefilled DM text via web link reliably; copy message and open profile.
+    copyToClipboard(message).finally(() => {
+      showToast('Текст заказа скопирован. Вставьте его в сообщение в Instagram.');
+      window.open('https://www.instagram.com/_malleeva__parfum_?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw==', '_blank');
+    });
+  }
+}
+
+async function copyToClipboard(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
   }
 }
 
@@ -778,7 +797,7 @@ function setupEventListeners() {
 
   // Order Buttons
   sendWhatsAppOrderBtn.addEventListener('click', () => sendOrder('whatsapp'));
-  sendTelegramOrderBtn.addEventListener('click', () => sendOrder('telegram'));
+  sendInstagramOrderBtn.addEventListener('click', () => sendOrder('instagram'));
 
   // Mobile Menu
   mobileMenuBtn.addEventListener('click', () => {
@@ -811,7 +830,7 @@ function setupEventListeners() {
   const quickConsultationBtn = document.getElementById('quickConsultationBtn');
   if (quickConsultationBtn) {
     quickConsultationBtn.addEventListener('click', () => {
-      window.open('https://t.me/+79064815646?text=' + encodeURIComponent('Здравствуйте! Помогите мне подобрать парфюм.'), '_blank');
+      window.open('https://www.instagram.com/_malleeva__parfum_?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw==', '_blank');
     });
   }
 

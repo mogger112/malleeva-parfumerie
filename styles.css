@@ -1172,14 +1172,14 @@ html:not(.dark) .moon-icon {
   background: rgba(37, 211, 102, 0.25);
 }
 
-.contact-btn.telegram {
-  background: rgba(0, 136, 204, 0.15);
-  border-color: rgba(0, 136, 204, 0.4);
-  color: #0088cc;
+.contact-btn.instagram {
+  background: rgba(225, 48, 108, 0.12);
+  border-color: rgba(225, 48, 108, 0.35);
+  color: #f06aa2;
 }
 
-.contact-btn.telegram:hover {
-  background: rgba(0, 136, 204, 0.25);
+.contact-btn.instagram:hover {
+  background: rgba(225, 48, 108, 0.2);
 }
 
 .contacts-details {
@@ -1752,14 +1752,14 @@ html:not(.dark) .moon-icon {
   background: #20ba5a;
 }
 
-.telegram-order {
-  background: #0088cc;
+.instagram-order {
+  background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
   color: #fff;
-  border-color: #0088cc;
+  border-color: rgba(255,255,255,0.25);
 }
 
-.telegram-order:hover {
-  background: #0077b3;
+.instagram-order:hover {
+  filter: brightness(1.05);
 }
 
 /* ==========================================================================
