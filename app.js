@@ -246,7 +246,7 @@ function renderCatalog() {
         <div class="perfume-badges">
           <span class="glass-pill">${item.badge}</span>
         </div>
-        <img src="${item.image}" alt="${item.title}" class="perfume-img" loading="lazy" />
+        ${renderBottleVisual(item, 'card')}
       </div>
 
       <div class="perfume-content">
@@ -272,6 +272,89 @@ function renderCatalog() {
 }
 
 // --- PRODUCT MODAL FUNCTIONALITY ---
+// Renders a clean perfume bottle (no photo background). Uses a pure SVG bottle with the product name.
+function renderBottleVisual(product, size = 'card') {
+  const safeTitle = escapeHtml(product.title);
+  const safeBrand = escapeHtml(product.brand);
+  const shortBrand = safeBrand.length > 18 ? safeBrand.slice(0, 18) + '…' : safeBrand;
+  const shortTitle = safeTitle.length > 16 ? safeTitle.slice(0, 16) + '…' : safeTitle;
+  // Color accents by type/gender for variety
+  const palette = getBottlePalette(product);
+  const uid = `b_${product.id.replace(/[^a-z0-9]/gi,'')}_${size}`;
+  const h = size === 'modal' ? 260 : 210;
+  return `
+  <div class="bottle-visual ${size === 'modal' ? 'bottle-visual-modal' : ''}">
+    <svg class="bottle-svg-clean" viewBox="0 0 180 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${safeTitle}">
+      <defs>
+        <linearGradient id="${uid}_g" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:${palette.light};stop-opacity:0.95" />
+          <stop offset="45%" style="stop-color:${palette.mid};stop-opacity:0.78" />
+          <stop offset="100%" style="stop-color:${palette.dark};stop-opacity:0.92" />
+        </linearGradient>
+        <linearGradient id="${uid}_liq" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:${palette.liquidTop};stop-opacity:0.55" />
+          <stop offset="100%" style="stop-color:${palette.liquidBottom};stop-opacity:0.35" />
+        </linearGradient>
+        <linearGradient id="${uid}_cap" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#4a5062" />
+          <stop offset="50%" style="stop-color:#1b2030" />
+          <stop offset="100%" style="stop-color:#5a6175" />
+        </linearGradient>
+        <linearGradient id="${uid}_hl" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.7" />
+          <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0" />
+        </linearGradient>
+      </defs>
+      <!-- cap -->
+      <rect x="68" y="18" width="44" height="58" rx="5" fill="url(#${uid}_cap)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+      <rect x="72" y="22" width="8" height="48" rx="3" fill="rgba(255,255,255,0.08)"/>
+      <!-- neck -->
+      <rect x="78" y="74" width="24" height="24" rx="2" fill="${palette.neck}" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+      <rect x="74" y="94" width="32" height="8" rx="2" fill="${palette.neckDark}" />
+      <!-- body -->
+      <rect x="32" y="100" width="116" height="190" rx="10" fill="url(#${uid}_g)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+      <rect x="38" y="150" width="104" height="132" rx="6" fill="url(#${uid}_liq)"/>
+      <rect x="38" y="108" width="16" height="172" rx="6" fill="url(#${uid}_hl)" opacity="0.55"/>
+      <rect x="128" y="118" width="5" height="140" rx="2.5" fill="rgba(255,255,255,0.12)"/>
+      <line x1="46" y1="114" x2="134" y2="114" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+      <!-- label -->
+      <rect x="52" y="185" width="76" height="66" rx="2" fill="rgba(10,12,20,0.16)" stroke="rgba(255,255,255,0.28)" stroke-width="0.8"/>
+      <text x="90" y="210" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="10" font-weight="700" fill="#1a1408" letter-spacing="1.5">${shortBrand.toUpperCase().slice(0,12)}</text>
+      <text x="90" y="228" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="6.5" fill="#2a2010" letter-spacing="1">${shortTitle}</text>
+      <line x1="64" y1="236" x2="116" y2="236" stroke="rgba(30,20,5,0.35)" stroke-width="0.6"/>
+      <text x="90" y="248" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="4.8" fill="#3a2a10" letter-spacing="1.5">EAU DE PARFUM</text>
+      <!-- base -->
+      <rect x="40" y="278" width="100" height="7" rx="2" fill="rgba(255,255,255,0.12)"/>
+    </svg>
+  </div>`;
+}
+
+function getBottlePalette(product) {
+  // Default golden luxury
+  const palettes = {
+    gold: { light:'#f8e7b0', mid:'#d8b64a', dark:'#8a6518', liquidTop:'#f0d77a', liquidBottom:'#b8861a', neck:'rgba(210,180,90,0.6)', neckDark:'rgba(180,150,70,0.75)' },
+    rose: { light:'#f7d7d0', mid:'#d9a39a', dark:'#8a4a4f', liquidTop:'#f2c6c2', liquidBottom:'#b06a6f', neck:'rgba(220,170,165,0.6)', neckDark:'rgba(180,120,120,0.75)' },
+    amber: { light:'#f6ddb0', mid:'#d38a3a', dark:'#7a3f10', liquidTop:'#f0b45a', liquidBottom:'#a85a18', neck:'rgba(210,150,80,0.6)', neckDark:'rgba(170,100,40,0.75)' },
+    dark: { light:'#d8c9a8', mid:'#8a7658', dark:'#2f2a24', liquidTop:'#c9a86a', liquidBottom:'#5a3e1a', neck:'rgba(160,140,110,0.6)', neckDark:'rgba(100,85,65,0.75)' },
+    blue: { light:'#d7e6f7', mid:'#8fa9c9', dark:'#3a5678', liquidTop:'#b8d4f0', liquidBottom:'#5a86b8', neck:'rgba(170,190,215,0.6)', neckDark:'rgba(120,150,185,0.75)' },
+  };
+  const name = (product.title + ' ' + product.brand + ' ' + product.gender).toLowerCase();
+  if (name.includes('rose') || name.includes('delina') || name.includes('floral') || product.gender === 'female') return palettes.rose;
+  if (name.includes('oud') || name.includes('tobacco') || name.includes('noir') || name.includes('coffee')) return palettes.dark;
+  if (name.includes('blue') || name.includes('aqua') || name.includes('fresh') || name.includes('gypsy')) return palettes.blue;
+  if (name.includes('cherry') || name.includes('angels') || name.includes('amber')) return palettes.amber;
+  return palettes.gold;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
 function openProductModal(productId) {
   const product = PERFUMES_DATA.find(p => p.id === productId);
   if (!product) return;
@@ -279,7 +362,18 @@ function openProductModal(productId) {
   currentState.selectedProduct = product;
   currentState.selectedVolumeIndex = 0;
 
-  modalImg.src = product.image;
+  // Render clean bottle visual in modal (no photo background)
+  const modalVisual = document.querySelector('.modal-visual');
+  const existingBottle = modalVisual ? modalVisual.querySelector('.bottle-visual') : null;
+  if (existingBottle) existingBottle.remove();
+  if (modalImg) {
+    modalImg.style.display = 'none';
+    modalImg.removeAttribute('src');
+  }
+  if (modalVisual) {
+    modalVisual.insertAdjacentHTML('beforeend', renderBottleVisual(product, 'modal'));
+  }
+
   modalBadge.textContent = product.badge;
   modalBrand.textContent = product.brand;
   modalTitle.textContent = product.title;
