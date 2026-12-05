@@ -502,12 +502,39 @@ function renderOwnerPerfumesList() {
         <div style="font-weight:600;font-size:0.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.brand} — ${p.title}</div>
         <div style="font-size:0.75rem;color:var(--text-muted);">от ${formatPrice(p.basePrice)} ₽ • ${getTypeLabel(p.type)}</div>
       </div>
+      <button class="glass-btn icon-btn" style="width:36px;height:36px;color:var(--accent);border-color:rgba(212,175,55,0.3);" onclick="editPerfumePrice('${p.id}')" title="Изменить цену">
+        <i data-lucide="pencil" style="width:15px;height:15px;"></i>
+      </button>
       <button class="glass-btn icon-btn" style="width:36px;height:36px;color:#ef4444;border-color:rgba(239,68,68,0.3);" onclick="deletePerfume('${p.id}')" title="Удалить">
         <i data-lucide="trash-2" style="width:16px;height:16px;"></i>
       </button>
     </div>
   `).join('');
   if (window.lucide) lucide.createIcons();
+}
+
+function editPerfumePrice(id) {
+  const item = PERFUMES_DATA.find(p => p.id === id);
+  if (!item) return;
+  const input = prompt(`Новая цена за 5 мл для "${item.title}" (сейчас ${item.basePrice} ₽):`, String(item.basePrice));
+  if (input === null) return;
+  const newPrice = parseInt(String(input).replace(/\s/g, ''), 10);
+  if (!newPrice || newPrice <= 0) {
+    showToast('Некорректная цена');
+    return;
+  }
+  item.basePrice = newPrice;
+  // Recalculate volumes proportionally
+  item.volumes = [
+    { size: '5 мл', price: newPrice },
+    { size: '10 мл', price: Math.round(newPrice * 1.85 / 50) * 50 },
+    { size: '15 мл', price: Math.round(newPrice * 2.65 / 50) * 50 },
+    { size: '30 мл', price: Math.round(newPrice * 4.9 / 100) * 100 }
+  ];
+  savePerfumesToStorage();
+  renderCatalog();
+  renderOwnerPerfumesList();
+  showToast(`Цена для «${item.title}» обновлена`);
 }
 
 function deletePerfume(id) {
