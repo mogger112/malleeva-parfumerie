@@ -195,8 +195,7 @@ const mobileMenuBtn = document.getElementById('mobileMenuBtn');
 const closeMobileMenu = document.getElementById('closeMobileMenu');
 const mobileDrawer = document.getElementById('mobileDrawer');
 
-// Theme Toggle
-const themeToggle = document.getElementById('themeToggle');
+
 
 // --- INITIALIZATION ---
 document.addEventListener('DOMContentLoaded', () => {
@@ -814,17 +813,6 @@ function setupEventListeners() {
     });
   });
 
-  // Theme Toggle (Dark / Light Liquid Glass)
-  themeToggle.addEventListener('click', () => {
-    const isDark = document.documentElement.classList.contains('dark');
-    if (isDark) {
-      document.documentElement.classList.remove('dark');
-      document.documentElement.setAttribute('data-theme', 'light');
-    } else {
-      document.documentElement.classList.add('dark');
-      document.documentElement.setAttribute('data-theme', 'dark');
-    }
-  });
 
   // Quick Consultation Button
   const quickConsultationBtn = document.getElementById('quickConsultationBtn');

@@ -31,23 +31,7 @@
   --radius-sm: 12px;
 }
 
-[data-theme="light"] {
-  --bg-primary: #f2f5fa;
-  --bg-secondary: rgba(255, 255, 255, 0.7);
-  --bg-tertiary: rgba(0, 0, 0, 0.02);
-  
-  --glass-bg: rgba(255, 255, 255, 0.65);
-  --glass-card-bg: rgba(255, 255, 255, 0.55);
-  --glass-card-hover: rgba(255, 255, 255, 0.85);
-  --glass-border: rgba(255, 255, 255, 0.6);
-  --glass-border-hover: rgba(212, 175, 55, 0.4);
-  --glass-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.1);
-  --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
-  
-  --text-main: #0f172a;
-  --text-muted: #475569;
-  --text-dim: #64748b;
-}
+
 
 * {
   box-sizing: border-box;
@@ -161,21 +145,6 @@ h1, h2, h3, .brand-name, .hero-title, .section-title, .modal-title {
   100% { transform: translate(-30px, 40px) scale(0.95); }
 }
 
-/* ==========================================================================
-   THEME TOGGLE ICONS
-   ========================================================================== */
-html.dark .sun-icon {
-  display: block;
-}
-html.dark .moon-icon {
-  display: none;
-}
-html:not(.dark) .sun-icon {
-  display: none;
-}
-html:not(.dark) .moon-icon {
-  display: block;
-}
 
 /* ==========================================================================
    LIQUID GLASS CARDS & BUTTONS
@@ -287,9 +256,7 @@ html:not(.dark) .moon-icon {
   transition: var(--transition-smooth);
 }
 
-[data-theme="light"] .glass-header {
-  background: rgba(242, 245, 250, 0.7);
-}
+
 
 .header-content {
   display: flex;
@@ -877,14 +844,7 @@ html:not(.dark) .moon-icon {
   filter: drop-shadow(0 20px 35px rgba(0,0,0,0.65)) contrast(1.05);
 }
 
-/* In light theme, don't use lighten blend mode */
-[data-theme="light"] .perfume-img {
-  mix-blend-mode: normal;
-  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.25));
-}
-[data-theme="light"] .perfume-image-wrapper {
-  background: radial-gradient(ellipse at center, rgba(255,255,255,0.9) 0%, rgba(226,232,240,0.7) 100%);
-}
+
 
 .perfume-badges {
   position: absolute;
@@ -1284,9 +1244,7 @@ html:not(.dark) .moon-icon {
   filter: saturate(0.75) contrast(1.05) brightness(0.82);
 }
 
-[data-theme="light"] .map-frame {
-  filter: none;
-}
+
 
 /* ==========================================================================
    FOOTER
@@ -1361,11 +1319,7 @@ html:not(.dark) .moon-icon {
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-[data-theme="light"] .glass-modal {
-  background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(255, 255, 255, 0.7);
-  box-shadow: 0 30px 80px rgba(0,0,0,0.15), inset 0 1px 1px rgba(255, 255, 255, 0.9);
-}
+
 
 .modal-backdrop.hidden .glass-modal {
   transform: scale(0.94) translateY(20px);
