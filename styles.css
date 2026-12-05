@@ -3,26 +3,26 @@
    ========================================================================== */
 
 :root {
-  /* Theme: Dark Liquid Glass (MALLEEVA) - balanced dark */
-  --bg-primary: #060a12;
-  --bg-secondary: rgba(14, 20, 35, 0.74);
-  --bg-tertiary: rgba(255, 255, 255, 0.035);
+  /* Theme: Dark Liquid Glass (MALLEEVA) - warm dark */
+  --bg-primary: #120f10;
+  --bg-secondary: rgba(38, 28, 24, 0.72);
+  --bg-tertiary: rgba(255, 244, 232, 0.05);
   
-  --glass-bg: rgba(18, 24, 42, 0.44);
-  --glass-card-bg: rgba(20, 28, 48, 0.4);
-  --glass-card-hover: rgba(34, 44, 72, 0.56);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-border-hover: rgba(212, 175, 55, 0.36);
-  --glass-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.35);
+  --glass-bg: rgba(52, 38, 32, 0.42);
+  --glass-card-bg: rgba(54, 40, 34, 0.40);
+  --glass-card-hover: rgba(74, 54, 44, 0.54);
+  --glass-border: rgba(255, 236, 214, 0.14);
+  --glass-border-hover: rgba(236, 194, 120, 0.42);
+  --glass-shadow: 0 12px 40px 0 rgba(20, 10, 6, 0.32);
   --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
   
-  --text-main: #f5f6fa;
-  --text-muted: #a3afc3;
-  --text-dim: #75829a;
+  --text-main: #faf6f1;
+  --text-muted: #d2c6b8;
+  --text-dim: #a99a8d;
   
-  --accent: #d8b64a; /* Noble gold */
-  --accent-glow: rgba(216, 182, 74, 0.26);
-  --accent-gradient: linear-gradient(135deg, #f9efc4 0%, #d8b64a 50%, #b68d1a 100%);
+  --accent: #e7c27a; /* Warm gold */
+  --accent-glow: rgba(231, 194, 122, 0.24);
+  --accent-gradient: linear-gradient(135deg, #fdecc8 0%, #e7c27a 52%, #c89142 100%);
   
   --primary-glow: rgba(99, 102, 241, 0.2);
   --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -83,21 +83,21 @@ h1, h2, h3, .brand-name, .hero-title, .section-title, .modal-title {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  background: radial-gradient(ellipse at top, #151d33 0%, #0c1220 55%, #070a12 100%);
+  background: radial-gradient(ellipse at top, #3a2a24 0%, #201816 52%, #120e0f 100%);
 }
 
 .glass-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.24;
+  filter: blur(95px);
+  opacity: 0.30;
   animation: floatOrb 18s ease-in-out infinite alternate;
 }
 
 .orb-1 {
   width: 450px;
   height: 450px;
-  background: radial-gradient(circle, #6366f1 0%, #3b82f6 100%);
+  background: radial-gradient(circle, #d9a46a 0%, #b86b4b 100%);
   top: -120px;
   left: -120px;
 }
@@ -105,7 +105,7 @@ h1, h2, h3, .brand-name, .hero-title, .section-title, .modal-title {
 .orb-2 {
   width: 550px;
   height: 550px;
-  background: radial-gradient(circle, #8b5cf6 0%, #db2777 100%);
+  background: radial-gradient(circle, #c97a5a 0%, #7a4a3a 100%);
   bottom: -180px;
   right: -120px;
   animation-delay: -5s;
@@ -114,7 +114,7 @@ h1, h2, h3, .brand-name, .hero-title, .section-title, .modal-title {
 .orb-3 {
   width: 380px;
   height: 380px;
-  background: radial-gradient(circle, #d4af37 0%, #d97706 100%);
+  background: radial-gradient(circle, #f0c978 0%, #c7863a 100%);
   top: 40%;
   left: 30%;
   animation-delay: -10s;
@@ -124,7 +124,7 @@ h1, h2, h3, .brand-name, .hero-title, .section-title, .modal-title {
 .orb-4 {
   width: 400px;
   height: 400px;
-  background: radial-gradient(circle, #06b6d4 0%, #3b82f6 100%);
+  background: radial-gradient(circle, #e8b07a 0%, #b86b4b 100%);
   top: 60%;
   right: 20%;
   animation-delay: -7s;

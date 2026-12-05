@@ -110,9 +110,11 @@ let PERFUMES_DATA = (() => {
 function savePerfumesToStorage() {
   try {
     localStorage.setItem('malleeva_perfumes', JSON.stringify(PERFUMES_DATA));
+    return true;
   } catch (e) {
-    showToast('Не хватает места для сохранения. Удалите лишние фото или добавьте ссылку.');
     console.error(e);
+    showToast('Не удалось сохранить (мало места в браузере). Попробуйте фото меньшего размера или ссылку.');
+    return false;
   }
 }
 
@@ -584,24 +586,40 @@ let ownerPhotoDataUrl = '';
 
 function handleOwnerPhotoFile(file) {
   if (!file) return;
-  if (!file.type.startsWith('image/')) { showToast('Выберите изображение'); return; }
+  if (!file.type || !file.type.startsWith('image/')) { showToast('Выберите изображение'); return; }
   const reader = new FileReader();
   reader.onload = () => {
     const img = new Image();
     img.onload = () => {
       try {
-        const maxSide = 900;
-        let w = img.width, h = img.height;
+        const maxSide = 700;
+        let w = img.width || 0;
+        let h = img.height || 0;
+        if (!w || !h) { showToast('Не удалось прочитать изображение'); return; }
         const scale = Math.min(1, maxSide / Math.max(w, h));
-        w = Math.round(w * scale); h = Math.round(h * scale);
+        w = Math.max(1, Math.round(w * scale));
+        h = Math.max(1, Math.round(h * scale));
         const canvas = document.createElement('canvas');
         canvas.width = w; canvas.height = h;
         const ctx = canvas.getContext('2d');
-        ctx.clearRect(0,0,w,h);
+        if (!ctx) { showToast('Не удалось обработать фото'); return; }
+        ctx.clearRect(0, 0, w, h);
         ctx.drawImage(img, 0, 0, w, h);
-        ownerPhotoDataUrl = canvas.toDataURL('image/png');
-        if (ownerPhotoDataUrl.length > 1600000) ownerPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.86);
-        if (ownerPhotoDataUrl.length > 1800000) { showToast('Фото слишком большое. Вставьте ссылку или выберите файл поменьше.'); clearOwnerPhoto(); return; }
+
+        // Prefer JPEG for smaller localStorage footprint; PNG only for small images.
+        let dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+        if (file.type === 'image/png' && dataUrl.length < 350000) {
+          const png = canvas.toDataURL('image/png');
+          if (png.length < 900000) dataUrl = png;
+        }
+        if (dataUrl.length > 1200000) dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+        if (dataUrl.length > 1400000) {
+          showToast('Фото слишком большое для сохранения в браузере. Выберите фото поменьше или вставьте ссылку.');
+          clearOwnerPhoto();
+          return;
+        }
+
+        ownerPhotoDataUrl = dataUrl;
         const preview = document.getElementById('newPerfumePhotoPreview');
         if (preview) {
           preview.innerHTML = `<img src="${ownerPhotoDataUrl}" alt="Предпросмотр" class="owner-photo-preview-img"><button type="button" class="owner-photo-remove" id="removeOwnerPhotoBtn">Убрать фото</button>`;
@@ -610,11 +628,15 @@ function handleOwnerPhotoFile(file) {
           if (rm) rm.addEventListener('click', clearOwnerPhoto);
         }
         showToast('Фото добавлено');
-      } catch (err) { console.error(err); showToast('Не удалось загрузить фото'); }
+      } catch (err) {
+        console.error(err);
+        showToast('Не удалось загрузить фото');
+      }
     };
     img.onerror = () => showToast('Не удалось прочитать изображение');
     img.src = String(reader.result || '');
   };
+  reader.onerror = () => showToast('Не удалось прочитать файл');
   reader.readAsDataURL(file);
 }
 
@@ -668,9 +690,18 @@ function editPerfumePrice(id) {
   if (input === null) return;
   const newPrice = parseInt(String(input).replace(/\s/g, ''), 10);
   if (!newPrice || newPrice <= 0) { showToast('Некорректная цена'); return; }
+  const prevBase = item.basePrice;
+  const prevVolumes = item.volumes;
   item.basePrice = newPrice;
   item.volumes = buildVolumes(newPrice);
-  savePerfumesToStorage();
+  const saved = savePerfumesToStorage();
+  if (!saved) {
+    item.basePrice = prevBase;
+    item.volumes = prevVolumes;
+    renderCatalog();
+    renderOwnerPerfumesList();
+    return;
+  }
   renderCatalog();
   renderOwnerPerfumesList();
   showToast(`Цена для «${item.title}» обновлена`);
@@ -680,51 +711,80 @@ function deletePerfume(id) {
   const item = PERFUMES_DATA.find(p => p.id === id);
   if (!item) return;
   if (!confirm(`Удалить "${item.title}" из каталога?`)) return;
+  const prev = PERFUMES_DATA.slice();
   PERFUMES_DATA = PERFUMES_DATA.filter(p => p.id !== id);
-  savePerfumesToStorage();
+  const saved = savePerfumesToStorage();
+  if (!saved) {
+    PERFUMES_DATA = prev;
+    renderCatalog();
+    renderOwnerPerfumesList();
+    return;
+  }
   renderCatalog();
   renderOwnerPerfumesList();
   showToast('Аромат удалён из каталога');
 }
 
 function addNewPerfume() {
-  const brand = document.getElementById('newPerfumeBrand').value.trim();
-  const title = document.getElementById('newPerfumeTitle').value.trim();
-  const type = (document.getElementById('newPerfumeType') || {}).value || 'decant';
-  const gender = document.getElementById('newPerfumeGender').value;
-  const imageUrlInput = (document.getElementById('newPerfumeImg') || {value:''}).value.trim();
-  const image = ownerPhotoDataUrl || imageUrlInput;
-  const price = parseInt(document.getElementById('newPerfumePrice').value, 10);
-  const badge = document.getElementById('newPerfumeBadge').value.trim() || 'Новинка';
-  const desc = document.getElementById('newPerfumeDesc').value.trim() || 'Оригинальный аромат в коллекции MALLEEVA.';
+  try {
+    const brandEl = document.getElementById('newPerfumeBrand');
+    const titleEl = document.getElementById('newPerfumeTitle');
+    const typeEl = document.getElementById('newPerfumeType');
+    const genderEl = document.getElementById('newPerfumeGender');
+    const imgEl = document.getElementById('newPerfumeImg');
+    const priceEl = document.getElementById('newPerfumePrice');
+    const badgeEl = document.getElementById('newPerfumeBadge');
+    const descEl = document.getElementById('newPerfumeDesc');
 
-  if (!brand || !title || !price || price <= 0) {
-    showToast('Заполните бренд, название и цену');
-    return;
+    const brand = ((brandEl && brandEl.value) || '').trim();
+    const title = ((titleEl && titleEl.value) || '').trim();
+    const type = ((typeEl && typeEl.value) || 'decant').trim() || 'decant';
+    const gender = ((genderEl && genderEl.value) || 'unisex').trim() || 'unisex';
+    const imageUrlInput = ((imgEl && imgEl.value) || '').trim();
+    const image = ownerPhotoDataUrl || imageUrlInput;
+    const price = parseInt(((priceEl && priceEl.value) || '').trim(), 10);
+    const badge = (((badgeEl && badgeEl.value) || '').trim()) || 'Новинка';
+    const desc = (((descEl && descEl.value) || '').trim()) || 'Оригинальный аромат в коллекции MALLEEVA.';
+
+    if (!brand || !title || !price || price <= 0) {
+      showToast('Заполните бренд, название и цену');
+      return;
+    }
+
+    const id = (brand + '-' + title).toLowerCase().replace(/[^a-z0-9а-яё]+/gi, '-').replace(/^-|-$/g, '') + '-' + Date.now().toString().slice(-4);
+    const newPerfume = {
+      id, brand, title, type, gender,
+      topNotes: 'Верхние ноты', heartNotes: 'Ноты сердца', baseNotes: 'Базовые ноты',
+      description: desc,
+      basePrice: price,
+      volumes: buildVolumes(price),
+      image: image || '',
+      badge
+    };
+
+    PERFUMES_DATA.unshift(newPerfume);
+    const saved = savePerfumesToStorage();
+    if (!saved) {
+      // Roll back to avoid broken/persistently inconsistent state.
+      PERFUMES_DATA = PERFUMES_DATA.filter(p => p.id !== newPerfume.id);
+      renderCatalog();
+      renderOwnerPerfumesList();
+      showToast('Не удалось сохранить аромат: мало места в браузере. Используйте фото поменьше или ссылку.');
+      return;
+    }
+
+    renderCatalog();
+    renderOwnerPerfumesList();
+
+    [brandEl, titleEl, imgEl, priceEl, badgeEl, descEl].forEach(el => { if (el) el.value = ''; });
+    if (typeEl) typeEl.value = 'decant';
+    if (genderEl) genderEl.value = 'unisex';
+    clearOwnerPhoto();
+    showToast(`«${title}» добавлен в каталог`);
+  } catch (e) {
+    console.error('addNewPerfume error', e);
+    showToast('Ошибка при добавлении. Попробуйте ещё раз.');
   }
-
-  const id = (brand + '-' + title).toLowerCase().replace(/[^a-z0-9а-яё]+/gi, '-').replace(/^-|-$/g, '') + '-' + Date.now().toString().slice(-4);
-  const newPerfume = {
-    id, brand, title, type, gender,
-    topNotes: 'Верхние ноты', heartNotes: 'Ноты сердца', baseNotes: 'Базовые ноты',
-    description: desc,
-    basePrice: price,
-    volumes: buildVolumes(price),
-    image: image || '',
-    badge
-  };
-
-  PERFUMES_DATA.unshift(newPerfume);
-  savePerfumesToStorage();
-  renderCatalog();
-  renderOwnerPerfumesList();
-
-  ['newPerfumeBrand','newPerfumeTitle','newPerfumeImg','newPerfumePrice','newPerfumeBadge','newPerfumeDesc'].forEach(fid => {
-    const el = document.getElementById(fid);
-    if (el) el.value = '';
-  });
-  clearOwnerPhoto();
-  showToast(`«${title}» добавлен в каталог`);
 }
 
 // --- EVENT LISTENERS ---
