@@ -16,7 +16,7 @@ const DEFAULT_PERFUMES = [
     description: 'Тёплый янтарный аромат с благородным шлейфом.',
     basePrice: 1500,
     volumes: buildVolumes(1500),
-    image: 'images/catalog/cutout/p01.png',
+    image: 'images/catalog/cutout6/p01.png',
     badge: 'Новинка'
   },
   {
@@ -31,7 +31,7 @@ const DEFAULT_PERFUMES = [
     description: 'Современный древесно-свежий аромат от Quentin Bisch.',
     basePrice: 1800,
     volumes: buildVolumes(1800),
-    image: 'images/catalog/cutout/p02b.png',
+    image: 'images/catalog/cutout6/p02.png',
     badge: 'Хит'
   },
   {
@@ -46,7 +46,7 @@ const DEFAULT_PERFUMES = [
     description: 'Элегантный аромат с мягкой ванилью и древесной базой.',
     basePrice: 2600,
     volumes: buildVolumes(2600),
-    image: 'images/catalog/cutout/p03.png',
+    image: 'images/catalog/cutout6/p03.png',
     badge: 'Хит'
   },
   {
@@ -61,7 +61,7 @@ const DEFAULT_PERFUMES = [
     description: 'Свежий итальянский аромат из коллекции 1861.',
     basePrice: 2500,
     volumes: buildVolumes(2500),
-    image: 'images/catalog/cutout/p04.png',
+    image: 'images/catalog/cutout6/p04.png',
     badge: 'Ниша'
   },
   {
@@ -76,7 +76,7 @@ const DEFAULT_PERFUMES = [
     description: 'Свежий зелёно-фруктовый аромат с мягкой древесной базой.',
     basePrice: 2600,
     volumes: buildVolumes(2600),
-    image: 'images/catalog/cutout/p05.png',
+    image: 'images/catalog/cutout6/p05.png',
     badge: 'Ниша'
   },
   {
@@ -91,7 +91,7 @@ const DEFAULT_PERFUMES = [
     description: 'Тёплая ванильно-пряная композиция с характерным шлейфом.',
     basePrice: 2600,
     volumes: buildVolumes(2600),
-    image: 'images/catalog/cutout/p06.png',
+    image: 'images/catalog/cutout6/p06.png',
     badge: 'Новинка'
   },
   {
@@ -106,7 +106,7 @@ const DEFAULT_PERFUMES = [
     description: 'Сладкий и притягательный аромат. Бренд можно уточнить в панели владельца.',
     basePrice: 1500,
     volumes: buildVolumes(1500),
-    image: 'images/catalog/cutout/p07.png',
+    image: 'images/catalog/cutout6/p07.png',
     badge: 'Новинка'
   },
   {
@@ -121,7 +121,7 @@ const DEFAULT_PERFUMES = [
     description: 'Мягкий и успокаивающий аромат с древесно-мускусной базой.',
     basePrice: 2900,
     volumes: buildVolumes(2900),
-    image: 'images/catalog/cutout/p08.png',
+    image: 'images/catalog/cutout6/p08.png',
     badge: 'Ниша'
   },
   {
@@ -136,7 +136,7 @@ const DEFAULT_PERFUMES = [
     description: 'Чистый мускусный аромат с мягким кремовым звучанием.',
     basePrice: 2900,
     volumes: buildVolumes(2900),
-    image: 'images/catalog/cutout/p09.png',
+    image: 'images/catalog/cutout6/p09.png',
     badge: 'Хит'
   },
   {
@@ -151,7 +151,7 @@ const DEFAULT_PERFUMES = [
     description: 'Мощный удовый аромат с глубоким и роскошным характером.',
     basePrice: 2900,
     volumes: buildVolumes(2900),
-    image: 'images/catalog/cutout/p10.png',
+    image: 'images/catalog/cutout6/p10.png',
     badge: 'Ниша'
   },
   {
@@ -166,7 +166,7 @@ const DEFAULT_PERFUMES = [
     description: 'Яркий и чувственный аромат из линейки Addictive Arts.',
     basePrice: 3500,
     volumes: buildVolumes(3500),
-    image: 'images/catalog/cutout/p11.png',
+    image: 'images/catalog/cutout6/p11.png',
     badge: 'Эксклюзив'
   },
   {
@@ -181,7 +181,7 @@ const DEFAULT_PERFUMES = [
     description: 'Свежий древесно-цветочный аромат из Addictive Arts.',
     basePrice: 3500,
     volumes: buildVolumes(3500),
-    image: 'images/catalog/cutout/p12.png',
+    image: 'images/catalog/cutout6/p12.png',
     badge: 'Эксклюзив'
   },
   {
@@ -196,7 +196,7 @@ const DEFAULT_PERFUMES = [
     description: 'Классический аромат Crown Collection с элегантным характером.',
     basePrice: 3500,
     volumes: buildVolumes(3500),
-    image: 'images/catalog/cutout/p13.png',
+    image: 'images/catalog/cutout6/p13.png',
     badge: 'Эксклюзив'
   },
   {
@@ -211,7 +211,7 @@ const DEFAULT_PERFUMES = [
     description: 'Тёплый янтарный аромат из Noble Collection.',
     basePrice: 3500,
     volumes: buildVolumes(3500),
-    image: 'images/catalog/cutout/p14.png',
+    image: 'images/catalog/cutout6/p14.png',
     badge: 'Эксклюзив'
   },
   {
@@ -226,7 +226,7 @@ const DEFAULT_PERFUMES = [
     description: 'Светлый цитрусово-древесный аромат Louis Vuitton.',
     basePrice: 3200,
     volumes: buildVolumes(3200),
-    image: 'images/catalog/cutout/p15.png',
+    image: 'images/catalog/cutout6/p15.png',
     badge: 'Премиум'
   },
   {
@@ -241,7 +241,7 @@ const DEFAULT_PERFUMES = [
     description: 'Мягкий фруктово-цветочный аромат Louis Vuitton.',
     basePrice: 3200,
     volumes: buildVolumes(3200),
-    image: 'images/catalog/cutout/p16.png',
+    image: 'images/catalog/cutout6/p16.png',
     badge: 'Премиум'
   },
   {
@@ -256,7 +256,7 @@ const DEFAULT_PERFUMES = [
     description: 'Свежий чайный аромат зелёного оттенка.',
     basePrice: 3200,
     volumes: buildVolumes(3200),
-    image: 'images/catalog/cutout/p17.png',
+    image: 'images/catalog/cutout6/p17.png',
     badge: 'Премиум'
   },
   {
@@ -271,7 +271,7 @@ const DEFAULT_PERFUMES = [
     description: 'Яркий цитрусовый аромат, как глоток свежести.',
     basePrice: 3200,
     volumes: buildVolumes(3200),
-    image: 'images/catalog/cutout/p18.png',
+    image: 'images/catalog/cutout6/p18.png',
     badge: 'Хит'
   },
   {
@@ -286,7 +286,7 @@ const DEFAULT_PERFUMES = [
     description: 'Свежий пряно-амбровый аромат для уверенного образа.',
     basePrice: 3200,
     volumes: buildVolumes(3200),
-    image: 'images/catalog/cutout/p19.png',
+    image: 'images/catalog/cutout6/p19.png',
     badge: 'Хит'
   },
   {
@@ -301,7 +301,7 @@ const DEFAULT_PERFUMES = [
     description: 'Светлый цитрусово-мускусный аромат Louis Vuitton.',
     basePrice: 3200,
     volumes: buildVolumes(3200),
-    image: 'images/catalog/cutout/p20.png',
+    image: 'images/catalog/cutout6/p20.png',
     badge: 'Премиум'
   },
   {
@@ -316,7 +316,7 @@ const DEFAULT_PERFUMES = [
     description: 'Чистый и элегантный цитрусово-чайный аромат.',
     basePrice: 3200,
     volumes: buildVolumes(3200),
-    image: 'images/catalog/cutout/p21.png',
+    image: 'images/catalog/cutout6/p21.png',
     badge: 'Хит'
   },
   {
@@ -331,7 +331,7 @@ const DEFAULT_PERFUMES = [
     description: 'Светлая и мягкая удововая композиция.',
     basePrice: 2900,
     volumes: buildVolumes(2900),
-    image: 'images/catalog/cutout/p22.png',
+    image: 'images/catalog/cutout6/p22.png',
     badge: 'Ниша'
   },
   {
@@ -346,14 +346,14 @@ const DEFAULT_PERFUMES = [
     description: 'Благородный мускусный аромат из Private Collection.',
     basePrice: 3500,
     volumes: buildVolumes(3500),
-    image: 'images/catalog/cutout/p23.png',
+    image: 'images/catalog/cutout6/p23.png',
     badge: 'Эксклюзив'
   }
 ];
 
 let PERFUMES_DATA = (() => {
   try {
-    const stored = localStorage.getItem('malleeva_perfumes_v5');
+    const stored = localStorage.getItem('malleeva_perfumes_v6');
     const parsed = stored ? JSON.parse(stored) : null;
     const base = Array.isArray(parsed) ? parsed : DEFAULT_PERFUMES;
     return base.map(normalizePerfumeVolumes);
@@ -364,7 +364,7 @@ let PERFUMES_DATA = (() => {
 
 function savePerfumesToStorage() {
   try {
-    localStorage.setItem('malleeva_perfumes_v5', JSON.stringify(PERFUMES_DATA));
+    localStorage.setItem('malleeva_perfumes_v6', JSON.stringify(PERFUMES_DATA));
     return true;
   } catch (e) {
     console.error(e);
