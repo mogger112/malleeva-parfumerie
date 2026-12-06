@@ -16,7 +16,7 @@ const DEFAULT_PERFUMES = [
     description: 'Тёплый янтарный аромат с благородным шлейфом.',
     basePrice: 1500,
     volumes: buildVolumes(1500),
-    image: 'images/catalog/p01.jpg',
+    image: 'images/catalog/cutout/p01.png',
     badge: 'Новинка'
   },
   {
@@ -31,7 +31,7 @@ const DEFAULT_PERFUMES = [
     description: 'Современный древесно-свежий аромат от Quentin Bisch.',
     basePrice: 1800,
     volumes: buildVolumes(1800),
-    image: 'images/catalog/p02.jpg',
+    image: 'images/catalog/cutout/p02.png',
     badge: 'Хит'
   },
   {
@@ -46,7 +46,7 @@ const DEFAULT_PERFUMES = [
     description: 'Элегантный аромат с мягкой ванилью и древесной базой.',
     basePrice: 2600,
     volumes: buildVolumes(2600),
-    image: 'images/catalog/p03.jpg',
+    image: 'images/catalog/cutout/p03.png',
     badge: 'Хит'
   },
   {
@@ -61,7 +61,7 @@ const DEFAULT_PERFUMES = [
     description: 'Свежий итальянский аромат из коллекции 1861.',
     basePrice: 2500,
     volumes: buildVolumes(2500),
-    image: 'images/catalog/p04.jpg',
+    image: 'images/catalog/cutout/p04.png',
     badge: 'Ниша'
   },
   {
@@ -76,7 +76,7 @@ const DEFAULT_PERFUMES = [
     description: 'Свежий зелёно-фруктовый аромат с мягкой древесной базой.',
     basePrice: 2600,
     volumes: buildVolumes(2600),
-    image: 'images/catalog/p05.jpg',
+    image: 'images/catalog/cutout/p05.png',
     badge: 'Ниша'
   },
   {
@@ -91,7 +91,7 @@ const DEFAULT_PERFUMES = [
     description: 'Тёплая ванильно-пряная композиция с характерным шлейфом.',
     basePrice: 2600,
     volumes: buildVolumes(2600),
-    image: 'images/catalog/p06.jpg',
+    image: 'images/catalog/cutout/p06.png',
     badge: 'Новинка'
   },
   {
@@ -106,7 +106,7 @@ const DEFAULT_PERFUMES = [
     description: 'Сладкий и притягательный аромат. Бренд можно уточнить в панели владельца.',
     basePrice: 1500,
     volumes: buildVolumes(1500),
-    image: 'images/catalog/p07.jpg',
+    image: 'images/catalog/cutout/p07.png',
     badge: 'Новинка'
   },
   {
@@ -121,7 +121,7 @@ const DEFAULT_PERFUMES = [
     description: 'Мягкий и успокаивающий аромат с древесно-мускусной базой.',
     basePrice: 2900,
     volumes: buildVolumes(2900),
-    image: 'images/catalog/p08.jpg',
+    image: 'images/catalog/cutout/p08.png',
     badge: 'Ниша'
   },
   {
@@ -136,7 +136,7 @@ const DEFAULT_PERFUMES = [
     description: 'Чистый мускусный аромат с мягким кремовым звучанием.',
     basePrice: 2900,
     volumes: buildVolumes(2900),
-    image: 'images/catalog/p09.jpg',
+    image: 'images/catalog/cutout/p09.png',
     badge: 'Хит'
   },
   {
@@ -151,7 +151,7 @@ const DEFAULT_PERFUMES = [
     description: 'Мощный удовый аромат с глубоким и роскошным характером.',
     basePrice: 2900,
     volumes: buildVolumes(2900),
-    image: 'images/catalog/p10.jpg',
+    image: 'images/catalog/cutout/p10.png',
     badge: 'Ниша'
   },
   {
@@ -166,7 +166,7 @@ const DEFAULT_PERFUMES = [
     description: 'Яркий и чувственный аромат из линейки Addictive Arts.',
     basePrice: 3500,
     volumes: buildVolumes(3500),
-    image: 'images/catalog/p11.jpg',
+    image: 'images/catalog/cutout/p11.png',
     badge: 'Эксклюзив'
   },
   {
@@ -181,7 +181,7 @@ const DEFAULT_PERFUMES = [
     description: 'Свежий древесно-цветочный аромат из Addictive Arts.',
     basePrice: 3500,
     volumes: buildVolumes(3500),
-    image: 'images/catalog/p12.jpg',
+    image: 'images/catalog/cutout/p12.png',
     badge: 'Эксклюзив'
   },
   {
@@ -196,7 +196,7 @@ const DEFAULT_PERFUMES = [
     description: 'Классический аромат Crown Collection с элегантным характером.',
     basePrice: 3500,
     volumes: buildVolumes(3500),
-    image: 'images/catalog/p13.jpg',
+    image: 'images/catalog/cutout/p13.png',
     badge: 'Эксклюзив'
   },
   {
@@ -211,7 +211,7 @@ const DEFAULT_PERFUMES = [
     description: 'Тёплый янтарный аромат из Noble Collection.',
     basePrice: 3500,
     volumes: buildVolumes(3500),
-    image: 'images/catalog/p14.jpg',
+    image: 'images/catalog/cutout/p14.png',
     badge: 'Эксклюзив'
   },
   {
@@ -226,7 +226,7 @@ const DEFAULT_PERFUMES = [
     description: 'Светлый цитрусово-древесный аромат Louis Vuitton.',
     basePrice: 3200,
     volumes: buildVolumes(3200),
-    image: 'images/catalog/p15.jpg',
+    image: 'images/catalog/cutout/p15.png',
     badge: 'Премиум'
   },
   {
@@ -241,7 +241,7 @@ const DEFAULT_PERFUMES = [
     description: 'Мягкий фруктово-цветочный аромат Louis Vuitton.',
     basePrice: 3200,
     volumes: buildVolumes(3200),
-    image: 'images/catalog/p16.jpg',
+    image: 'images/catalog/cutout/p16.png',
     badge: 'Премиум'
   },
   {
@@ -256,7 +256,7 @@ const DEFAULT_PERFUMES = [
     description: 'Свежий чайный аромат зелёного оттенка.',
     basePrice: 3200,
     volumes: buildVolumes(3200),
-    image: 'images/catalog/p17.jpg',
+    image: 'images/catalog/cutout/p17.png',
     badge: 'Премиум'
   },
   {
@@ -271,7 +271,7 @@ const DEFAULT_PERFUMES = [
     description: 'Яркий цитрусовый аромат, как глоток свежести.',
     basePrice: 3200,
     volumes: buildVolumes(3200),
-    image: 'images/catalog/p18.jpg',
+    image: 'images/catalog/cutout/p18.png',
     badge: 'Хит'
   },
   {
@@ -286,7 +286,7 @@ const DEFAULT_PERFUMES = [
     description: 'Свежий пряно-амбровый аромат для уверенного образа.',
     basePrice: 3200,
     volumes: buildVolumes(3200),
-    image: 'images/catalog/p19.jpg',
+    image: 'images/catalog/cutout/p19.png',
     badge: 'Хит'
   },
   {
@@ -301,7 +301,7 @@ const DEFAULT_PERFUMES = [
     description: 'Светлый цитрусово-мускусный аромат Louis Vuitton.',
     basePrice: 3200,
     volumes: buildVolumes(3200),
-    image: 'images/catalog/p20.jpg',
+    image: 'images/catalog/cutout/p20.png',
     badge: 'Премиум'
   },
   {
@@ -316,7 +316,7 @@ const DEFAULT_PERFUMES = [
     description: 'Чистый и элегантный цитрусово-чайный аромат.',
     basePrice: 3200,
     volumes: buildVolumes(3200),
-    image: 'images/catalog/p21.jpg',
+    image: 'images/catalog/cutout/p21.png',
     badge: 'Хит'
   },
   {
@@ -331,7 +331,7 @@ const DEFAULT_PERFUMES = [
     description: 'Светлая и мягкая удововая композиция.',
     basePrice: 2900,
     volumes: buildVolumes(2900),
-    image: 'images/catalog/p22.jpg',
+    image: 'images/catalog/cutout/p22.png',
     badge: 'Ниша'
   },
   {
@@ -346,14 +346,14 @@ const DEFAULT_PERFUMES = [
     description: 'Благородный мускусный аромат из Private Collection.',
     basePrice: 3500,
     volumes: buildVolumes(3500),
-    image: 'images/catalog/p23.jpg',
+    image: 'images/catalog/cutout/p23.png',
     badge: 'Эксклюзив'
   }
 ];
 
 let PERFUMES_DATA = (() => {
   try {
-    const stored = localStorage.getItem('malleeva_perfumes_v3');
+    const stored = localStorage.getItem('malleeva_perfumes_v4');
     const parsed = stored ? JSON.parse(stored) : null;
     const base = Array.isArray(parsed) ? parsed : DEFAULT_PERFUMES;
     return base.map(normalizePerfumeVolumes);
@@ -364,7 +364,7 @@ let PERFUMES_DATA = (() => {
 
 function savePerfumesToStorage() {
   try {
-    localStorage.setItem('malleeva_perfumes_v3', JSON.stringify(PERFUMES_DATA));
+    localStorage.setItem('malleeva_perfumes_v4', JSON.stringify(PERFUMES_DATA));
     return true;
   } catch (e) {
     console.error(e);
@@ -839,6 +839,44 @@ function ownerLogin() {
 
 let ownerPhotoDataUrl = '';
 
+// Removes a plain white/light-grey background connected to the image borders.
+// The bottle (including white parts) stays because the flood fill only starts
+// from the edges and never crosses non-white pixels.
+function removeWhiteBackground(canvas, w, h) {
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  if (!ctx) return false;
+  const image = ctx.getImageData(0, 0, w, h);
+  const data = image.data;
+  const isBg = (idx) => {
+    const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+    return r > 236 && g > 236 && b > 236 &&
+      (Math.max(r, g, b) - Math.min(r, g, b)) < 16;
+  };
+  const seen = new Uint8Array(w * h);
+  const stack = [];
+  const visit = (x, y) => {
+    if (x < 0 || y < 0 || x >= w || y >= h) return;
+    const id = y * w + x;
+    if (seen[id]) return;
+    seen[id] = 1;
+    if (!isBg(id * 4)) return;
+    stack.push(id);
+  };
+  for (let x = 0; x < w; x++) { visit(x, 0); visit(x, h - 1); }
+  for (let y = 0; y < h; y++) { visit(0, y); visit(w - 1, y); }
+  while (stack.length) {
+    const id = stack.pop();
+    const x = id % w, y = (id / w) | 0;
+    visit(x - 1, y); visit(x + 1, y); visit(x, y - 1); visit(x, y + 1);
+  }
+  let removed = 0;
+  for (let id = 0; id < w * h; id++) {
+    if (seen[id] && isBg(id * 4)) { data[id * 4 + 3] = 0; removed++; }
+  }
+  if (removed > 0) ctx.putImageData(image, 0, 0);
+  return removed > 0;
+}
+
 function handleOwnerPhotoFile(file) {
   if (!file) return;
   if (!file.type || !file.type.startsWith('image/')) { showToast('Выберите изображение'); return; }
@@ -861,18 +899,31 @@ function handleOwnerPhotoFile(file) {
         ctx.clearRect(0, 0, w, h);
         ctx.drawImage(img, 0, 0, w, h);
 
-        // Prefer JPEG for smaller localStorage footprint; PNG only for small images.
-        let dataUrl = canvas.toDataURL('image/jpeg', 0.84);
-        if (file.type === 'image/png' && dataUrl.length < 350000) {
-          const png = canvas.toDataURL('image/png');
-          if (png.length < 900000) dataUrl = png;
+        // Always try to drop the background so only the bottle is visible.
+        const bgRemoved = removeWhiteBackground(canvas, w, h);
+        let dataUrl = canvas.toDataURL('image/png');
+        // PNG can be large: redraw smaller until it fits localStorage.
+        let attempts = 0;
+        while (dataUrl.length > 1300000 && attempts < 3) {
+          attempts++;
+          const nw = Math.round(w * 0.78), nh = Math.round(h * 0.78);
+          const smaller = document.createElement('canvas');
+          smaller.width = nw; smaller.height = nh;
+          const sctx = smaller.getContext('2d');
+          if (!sctx) break;
+          sctx.clearRect(0, 0, nw, nh);
+          sctx.drawImage(canvas, 0, 0, nw, nh);
+          w = nw; h = nh;
+          dataUrl = smaller.toDataURL('image/png');
+          canvas.width = nw; canvas.height = nh;
+          canvas.getContext('2d').drawImage(smaller, 0, 0);
         }
-        if (dataUrl.length > 1200000) dataUrl = canvas.toDataURL('image/jpeg', 0.72);
         if (dataUrl.length > 1400000) {
-          showToast('Фото слишком большое для сохранения в браузере. Выберите фото поменьше или вставьте ссылку.');
+          showToast('Фото слишком большое для сохранения в браузере. Выберите фото поменьше.');
           clearOwnerPhoto();
           return;
         }
+        if (!bgRemoved) showToast('Фото добавлено. Фон не удалён автоматически — лучше использовать фото на белом фоне.');
 
         ownerPhotoDataUrl = dataUrl;
         const preview = document.getElementById('newPerfumePhotoPreview');
