@@ -31,7 +31,7 @@ const DEFAULT_PERFUMES = [
     description: 'Современный древесно-свежий аромат от Quentin Bisch.',
     basePrice: 1800,
     volumes: buildVolumes(1800),
-    image: 'images/catalog/cutout/p02.png',
+    image: 'images/catalog/cutout/p02b.png',
     badge: 'Хит'
   },
   {
@@ -353,7 +353,7 @@ const DEFAULT_PERFUMES = [
 
 let PERFUMES_DATA = (() => {
   try {
-    const stored = localStorage.getItem('malleeva_perfumes_v4');
+    const stored = localStorage.getItem('malleeva_perfumes_v5');
     const parsed = stored ? JSON.parse(stored) : null;
     const base = Array.isArray(parsed) ? parsed : DEFAULT_PERFUMES;
     return base.map(normalizePerfumeVolumes);
@@ -364,7 +364,7 @@ let PERFUMES_DATA = (() => {
 
 function savePerfumesToStorage() {
   try {
-    localStorage.setItem('malleeva_perfumes_v4', JSON.stringify(PERFUMES_DATA));
+    localStorage.setItem('malleeva_perfumes_v5', JSON.stringify(PERFUMES_DATA));
     return true;
   } catch (e) {
     console.error(e);
